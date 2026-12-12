@@ -87,6 +87,14 @@ Characteristic elements include:
 
 Building colours should remain relatively muted so that vehicles and interactive elements stand out.
 
+Use five interchangeable neighbourhood-specific street backgrounds, rather than one generic Helsinki scene. Preserve a common 16:9 composition, street-level perspective and open foreground for the shared vehicle and snow layers. Keep distinctive landmarks visible above or beside the vehicle.
+
+- Kallio: uphill street towards Kallio Church, ordinary apartment blocks.
+- Pasila: concrete architecture and pedestrian bridges.
+- Töölö: elegant residential blocks and mature roadside trees.
+- Punavuori: colourful historic buildings, shops and cafés.
+- Eira: prestigious villas and elegant residential architecture.
+
 The strategic map should approximately respect actual neighbourhood locations while simplifying roads and geography for gameplay.
 
 ### 7. Vehicle design

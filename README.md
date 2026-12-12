@@ -1,4 +1,4 @@
-# GrandSnowAuto Helsinki — 0.1.1
+# GrandSnowAuto Helsinki — 0.2.0
 
 An unofficial cartoon winter satire. WP0/WP1 playable prototype. No runtime dependencies or backend.
 
@@ -15,4 +15,4 @@ With Node.js 18+: `npm test` (no install required). Tests cover game rules, comp
 Create a public GitHub repository, put these files at the root of main, then select Settings > Pages > Deploy from a branch > main > /(root). The resulting Pages URL is shown in Settings. No build step.
 
 ## Scope
-Original SVG placeholders, schematic map, generic vehicle names, scripted text outcomes. Final art, chase animation and browser/device testing remain for later. Sequential target unlocks are based on completing the preceding target; tool purchases are optional to allow experimentation with scoring. Elapsed time is wall-clock time since starting the run, including time away. No telemetry or online leaderboard.
+Illustrated Kallio scene, original logo, SVG placeholders for other neighbourhoods, schematic map, generic vehicle names, scripted text outcomes. Remaining art and chase animation are planned. Sequential target unlocks are based on completing the preceding target; tool purchases are optional to allow experimentation with scoring. Elapsed time is wall-clock time since starting the run, including time away. No telemetry or online leaderboard.
