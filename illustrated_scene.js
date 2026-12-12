@@ -2,7 +2,8 @@
 export const illustratedAssets = {
   kallio: {background:'assets/backgrounds/kallio.webp', car:'assets/cars/toyota.png', roof:'assets/snow/toyota_snow.png', bank:'assets/snow/snowbank.png'},
   pasila: {background:'assets/backgrounds/pasila.webp', car:'assets/cars/skoda.png', roof:'assets/snow/skoda_snow.png', bank:'assets/snow/snowbank.png'},
-  toolo: {background:'assets/backgrounds/toolo.webp', car:'assets/cars/volvo.png', roof:'assets/snow/volvo_snow.png', bank:'assets/snow/snowbank.png'}
+  toolo: {background:'assets/backgrounds/toolo.webp', car:'assets/cars/volvo.png', roof:'assets/snow/volvo_snow.png', bank:'assets/snow/snowbank.png'},
+  punavuori: {background:'assets/backgrounds/punavuori.webp', car:'assets/cars/porsche.png', roof:'assets/snow/porsche_snow.png', bank:'assets/snow/snowbank.png'}
 };
 
 // Reveal the roof from top to bottom, with an uneven snow edge.
