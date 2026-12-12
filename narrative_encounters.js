@@ -39,8 +39,17 @@ export function pasilaGetaway(target){
   </section>`;
 }
 
+export function tooloApprehended(target){
+  return `<section class="narrative-scene" aria-labelledby="toolo-encounter-title">
+    <h3 id="toolo-encounter-title">Apprehended in the Act</h3>
+    <img class="narrative-scene-image" src="assets/narrative/toolo/toolo_apprehended_scene.png" alt="An elderly resident reprimands a young man beside a snowbank obstructing the pavement in Töölö.">
+    <p class="narrative-dialogue">“${target.event}”</p>
+  </section>`;
+}
+
 export function narrativeEncounter(target){
   if(target.id === 'kallio') return kallioCertificate();
   if(target.id === 'pasila') return pasilaGetaway(target);
+  if(target.id === 'toolo') return tooloApprehended(target);
   return `<p>${target.event}</p>`;
 }

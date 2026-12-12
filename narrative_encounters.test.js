@@ -13,7 +13,7 @@ test('Kallio certificate uses both assets and readable document text',()=>{
 });
 test('Kallio receives the certificate; unfinished encounters retain existing text',()=>{
   assert.equal(narrativeEncounter({id:'kallio',event:'old text'}),kallioCertificate());
-  for(const id of ['toolo','punavuori','eira']){
+  for(const id of ['punavuori','eira']){
     assert.equal(narrativeEncounter({id,event:'Existing outcome'}),'<p>Existing outcome</p>');
   }
 });
@@ -24,4 +24,20 @@ test('Pasila displays the traffic jam artwork and supporting text',()=>{
   assert.ok(html.includes('Leaving Pasila turns out to be more difficult than stealing the car.'));
   assert.ok(html.includes('alt="Two lanes of stationary outbound traffic'));
   assert.ok(!html.includes('kallio-certificate'));
+});
+test('Töölö displays its illustration and resident dialogue as separate HTML',()=>{
+  const dialogue='Young man! You cannot leave this snowbank in the middle of the pavement. You will move it immediately!';
+  const html=narrativeEncounter({id:'toolo',event:dialogue});
+  assert.ok(html.includes('Apprehended in the Act'));
+  assert.ok(html.includes('assets/narrative/toolo/toolo_apprehended_scene.png'));
+  assert.ok(html.includes(`<p class="narrative-dialogue">“${dialogue}”</p>`));
+  assert.match(html,/aria-labelledby="toolo-encounter-title"/);
+  assert.ok(!html.includes('kallio-certificate'));
+});
+test('Töölö dialogue is supplied by game data and player comment is preserved',async()=>{
+  const {targets}=await import('./game_data.js');
+  const t=targets.find(t=>t.id==='toolo');
+  assert.equal(t.reward,750);
+  assert.equal(t.comment,'They have it easy in Vice City.');
+  assert.ok(narrativeEncounter(t).includes('You will move it immediately!'));
 });

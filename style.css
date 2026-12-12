@@ -68,3 +68,6 @@
 .narrative-scene h3{font-size:clamp(20px,4vw,27px);line-height:1.25;margin-bottom:12px}
 .narrative-scene-image{display:block;width:100%;height:auto;border-radius:10px;margin:0 auto 12px}
 .narrative-scene p{max-width:60ch;margin:0 auto;overflow-wrap:break-word}
+
+/* WP5.3: resident dialogue, separate from the artwork. */
+.narrative-scene .narrative-dialogue{padding:12px 16px;background:#edf4f7;border-left:3px solid #245d79;border-radius:8px;font-weight:600;text-align:left}
