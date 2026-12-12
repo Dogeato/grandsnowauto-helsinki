@@ -17,3 +17,18 @@
 .snow-burst i{position:absolute;width:7px;height:7px;border-radius:50%;background:#f7fbfd;border:1px solid #96cfe6;animation:snow-pop .4s ease-out forwards}
 @keyframes snow-pop{to{transform:translate(var(--dx),var(--dy)) scale(.35);opacity:0}}
 @media(prefers-reduced-motion:reduce){.snow-burst{display:none}}
+
+/* WP4.1: illustrated map and state-aware markers. */
+.strategic-map{aspect-ratio:auto;isolation:isolate;overflow:visible}
+.map-art{display:block;width:100%;height:auto;border-radius:10px}
+.map-marker{--marker:#e94b32;position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 3px 4px;background:transparent;color:#102e43;white-space:nowrap;line-height:1;min-width:44px;min-height:44px;/* dot centre anchored at map coordinate */margin-top:calc(clamp(18px,3vw,26px)/2 + 4px);z-index:2}
+.map-marker:disabled{opacity:1;cursor:default}
+.map-marker.done{--marker:#348278}
+.map-marker.locked{--marker:#697c89;z-index:1}
+.map-marker.resume{--marker:#b77913}
+.marker-label{font-size:clamp(10px,2.2vw,15px);font-weight:800;background:#f7fbfd;border:2px solid #102e43;border-radius:14px;padding:4px 7px;box-shadow:0 1px 3px #102e4333}
+.marker-dot{width:clamp(18px,3vw,26px);height:clamp(18px,3vw,26px);display:grid;place-items:center;border:2px solid white;border-radius:50%;background:var(--marker);color:white;font-size:clamp(12px,2vw,16px);box-shadow:0 0 0 1px #102e4366}
+.map-marker.available .marker-dot,.map-marker.resume .marker-dot{box-shadow:0 0 0 4px #ffb62766,0 0 12px #ff851b99}
+.map-marker:not(:disabled):hover .marker-label{background:#ffedc5}
+.map-attribution{text-align:right;font-size:11px;color:#526b7a;margin-top:5px;line-height:1.4}
+.map-attribution a{color:#365a70}
