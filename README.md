@@ -1,0 +1,18 @@
+# GrandSnowAuto Helsinki — 0.1.0
+
+An unofficial cartoon winter satire. WP0/WP1 playable prototype. No runtime dependencies or backend.
+
+## Run locally
+From this directory: `python -m http.server 8000`, then open http://localhost:8000. Use a local server because JavaScript modules may not load from file://.
+
+## Play
+Select Kallio, click the car until clear, then click the snowbank. Steal the car, buy tools and continue. All five targets must be completed before buying the municipal snowplough. Only productive snow-removal clicks count. Best score and active run are saved locally if storage is available. Restart retains the personal best.
+
+## Tests
+With Node.js 18+: `npm test` (no install required). Tests cover game rules, completion without upgrades, and optimal score under current data.
+
+## Publish
+Create a public GitHub repository, put these files at the root of main, then select Settings > Pages > Deploy from a branch > main > /(root). The resulting Pages URL is shown in Settings. No build step.
+
+## Scope
+Original SVG placeholders, schematic map, generic vehicle names, scripted text outcomes. Final art, chase animation and browser/device testing remain for later. Sequential target unlocks are based on completing the preceding target; tool purchases are optional to allow experimentation with scoring. Elapsed time is wall-clock time since starting the run, including time away. No telemetry or online leaderboard.
