@@ -31,6 +31,16 @@ export function kallioCertificate(){
   </section>`;
 }
 
+export function pasilaGetaway(target){
+  return `<section class="narrative-scene" aria-labelledby="pasila-encounter-title">
+    <h3 id="pasila-encounter-title">The Perfect Getaway</h3>
+    <img class="narrative-scene-image" src="assets/narrative/pasila/pasila_getaway_scene.png" alt="Two lanes of stationary outbound traffic in snowy Pasila, with empty oncoming lanes and pedestrians crossing above.">
+    <p>${target.event}</p>
+  </section>`;
+}
+
 export function narrativeEncounter(target){
-  return target.id === 'kallio' ? kallioCertificate() : `<p>${target.event}</p>`;
+  if(target.id === 'kallio') return kallioCertificate();
+  if(target.id === 'pasila') return pasilaGetaway(target);
+  return `<p>${target.event}</p>`;
 }

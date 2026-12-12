@@ -62,3 +62,9 @@
 .certificate-stamp{display:block;width:clamp(76px,20vw,120px);height:auto;aspect-ratio:1;object-fit:contain;flex-shrink:0}
 .kallio-certificate .certificate-disclaimer{font-size:11px;line-height:1.4;color:#74664d;border-top:1px solid #d5c7a6;padding-top:10px;margin:0}
 @media(max-width:340px){.certificate-endorsement{flex-wrap:wrap}.certificate-signatory{flex-basis:100%}}
+
+/* WP5.2: reusable illustrated narrative scenes. */
+.narrative-scene{margin:15px 0;text-align:center}
+.narrative-scene h3{font-size:clamp(20px,4vw,27px);line-height:1.25;margin-bottom:12px}
+.narrative-scene-image{display:block;width:100%;height:auto;border-radius:10px;margin:0 auto 12px}
+.narrative-scene p{max-width:60ch;margin:0 auto;overflow-wrap:break-word}
