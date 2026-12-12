@@ -1,10 +1,10 @@
 import {targets} from './game_data.js';
-import {available} from './engine.js';
+import {available,hasProgress} from './engine.js';
 
 export function markerState(s,t) {
   if(s.completed.includes(t.id)) return 'done';
   if(!available(s,t.id)) return 'locked';
-  return s.paused===t.id?'resume':'available';
+  return hasProgress(s,t.id)?'resume':'available';
 }
 const states={done:['✓','Completed'],locked:['–','Locked'],resume:['↻','Resume'],available:['●','Available']};
 export function strategicMap(s) {

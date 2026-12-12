@@ -6,7 +6,7 @@ An unofficial cartoon winter satire. WP0/WP1 playable prototype. No runtime depe
 From this directory: `python -m http.server 8000`, then open http://localhost:8000. Use a local server because JavaScript modules may not load from file://.
 
 ## Play
-Select Kallio, click the car until clear, then click the snowbank. Steal the car, buy tools and continue. All five targets must be completed before buying the municipal snowplough. Only productive snow-removal clicks count. Fewest clicks and highest remaining cash are independent records, updated only on victory and saved locally along with the active run. Restart retains both records. Leave a theft for the map or shop and resume with the remaining snow unchanged.
+Select any neighbourhood, click the car until clear, then click the snowbank. Steal the car, buy tools and continue. All five targets must be completed before buying the municipal snowplough. Only productive snow-removal clicks count. Fewest clicks and highest remaining cash are independent records, updated only on victory and saved locally along with the active run. Restart retains both records. Leave any theft for the map or shop and resume it later; digging progress is saved independently for every vehicle. Existing saved runs and personal records are retained.
 
 ## Tests
 With Node.js 18+: `npm test` (no install required). Tests cover game rules, completion without upgrades, and optimal score under current data.
@@ -15,7 +15,7 @@ With Node.js 18+: `npm test` (no install required). Tests cover game rules, comp
 Create a public GitHub repository, put these files at the root of main, then select Settings > Pages > Deploy from a branch > main > /(root). The resulting Pages URL is shown in Settings. No build step.
 
 ## Scope
-Five illustrated neighbourhood scenes, original logo, illustrated Helsinki strategic map, generic vehicle names, scripted text outcomes. Equipment icons, narrative artwork and chase animation are planned. Sequential target unlocks are based on completing the preceding target; tool purchases are optional to allow experimentation with scoring. Elapsed time is wall-clock time since starting the run, including time away. No telemetry or online leaderboard.
+Five illustrated neighbourhood scenes, original logo, illustrated Helsinki strategic map, generic vehicle names, scripted text outcomes. Equipment icons, narrative artwork and chase animation are planned. All five targets are available from the beginning; tool purchases are optional to allow experimentation with scoring. Elapsed time is wall-clock time since starting the run, including time away. No telemetry or online leaderboard.
 
 ## Map attribution
 The strategic map is a stylised interpretation based on geographical information from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Geography is intentionally simplified for gameplay.
