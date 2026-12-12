@@ -32,6 +32,25 @@ test('roof removal advances the mask and enables bank only after roof is clear',
   assert.equal(s.clicks,kallio.roof+kallio.bank);
 });
 
+test('illustrated Pasila uses its own artwork and shared snowbank throughout clearing and resuming',()=>{
+  const pasila=targets.find(t=>t.id==='pasila');
+  let s=begin({...initial(),completed:[kallio.id]},pasila.id);
+  const html=illustratedScene(pasila,s);
+  for(const path of Object.values(illustratedAssets.pasila)) assert.ok(html.includes(path));
+  assert.ok(!html.includes(illustratedAssets.kallio.car));
+  assert.match(html,/data-clear="bank" disabled/);
+  s=clear(s,'roof');
+  assert.notEqual(illustratedScene(pasila,s),html);
+  while(s.roof) s=clear(s,'roof');
+  assert.doesNotMatch(illustratedScene(pasila,s),/class="sprite roof-snow"/);
+  s=clear(s,'bank');
+  assert.ok(illustratedScene(pasila,s).includes(`scaleY(${s.bank/pasila.bank})`));
+  assert.equal(illustratedScene(pasila,begin(pause(s),pasila.id)),illustratedScene(pasila,s));
+  while(s.bank) s=clear(s,'bank');
+  assert.doesNotMatch(illustratedScene(pasila,s),/class="sprite bank-snow"/);
+  assert.equal(s.clicks,pasila.roof+pasila.bank);
+});
+
 test('unfinished neighbourhoods retain the existing fallback renderer',()=>{
-  for(const t of targets.filter(t=>t.id!=='kallio')) assert.equal(illustratedScene(t,initial()),null);
+  for(const t of targets.filter(t=>!['kallio','pasila'].includes(t.id))) assert.equal(illustratedScene(t,initial()),null);
 });
