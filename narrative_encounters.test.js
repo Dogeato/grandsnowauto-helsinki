@@ -13,7 +13,7 @@ test('Kallio certificate uses both assets and readable document text',()=>{
 });
 test('Kallio receives the certificate; unfinished encounters retain existing text',()=>{
   assert.equal(narrativeEncounter({id:'kallio',event:'old text'}),kallioCertificate());
-  for(const id of ['eira']){
+  for(const id of ['unknown']){
     assert.equal(narrativeEncounter({id,event:'Existing outcome'}),'<p>Existing outcome</p>');
   }
 });
@@ -40,4 +40,18 @@ test('Töölö dialogue is supplied by game data and player comment is preserved
   assert.equal(t.reward,750);
   assert.equal(t.comment,'They have it easy in Vice City.');
   assert.ok(narrativeEncounter(t).includes('You will move it immediately!'));
+});
+
+test('Eira displays the illustrated dashboard and readable low battery information',()=>{
+  const html=narrativeEncounter({id:'eira'});
+  for(const text of ['Range Anxiety','assets/narrative/eira/eira_range_anxiety.png','3 km','−18°C','Remaining range','Battery critically low']) assert.ok(html.includes(text));
+  assert.match(html,/class="eira-instruments" viewBox="0 0 730 180" role="img"/);
+  assert.ok(!html.includes('fictional-livestream'));
+});
+test('Eira retains its reward and uses the new winter comment',async()=>{
+  const {targets}=await import('./game_data.js');
+  const t=targets.find(t=>t.id==='eira');
+  assert.equal(t.reward,3000);
+  assert.equal(t.comment,'Almost ready for the Finnish winter.');
+  assert.ok(!narrativeEncounter(t).includes('police'));
 });

@@ -23,3 +23,10 @@
 - Added five equipment illustrations, purchase status and current tool power to the shop.
 - Added the municipal snowplough illustration to the victory screen.
 - Retained equipment balancing, scoring and victory conditions.
+
+0.5.0 – Illustrated narrative encounters
+- Added Kallio’s fictional municipal certificate with snowplough heraldry and approval stamp.
+- Added Pasila’s outbound traffic jam and Töölö’s pavement snowbank confrontation.
+- Added Punavuori’s fictional animated livestream with viewer comments and reactions.
+- Added Eira’s luxury electric vehicle interior with a 3 km remaining-range dashboard.
+- Preserved rewards, equipment balancing, saved progress and personal records.

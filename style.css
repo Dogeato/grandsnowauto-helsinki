@@ -85,3 +85,13 @@
 @keyframes live-heart{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-145px)}}
 @keyframes live-pulse{50%{opacity:.65}}
 @media(prefers-reduced-motion:reduce){.live-badge,.live-hearts span{animation:none}}
+
+/* WP5.5: dashboard readings aligned to the approved Eira artwork. */
+.eira-dashboard{position:relative;width:100%;margin:0 auto 12px;overflow:hidden;border-radius:10px}
+.eira-dashboard>img{display:block;width:100%;height:auto}
+.eira-instruments{position:absolute;left:36.7%;top:48.6%;width:44%;height:19.4%;font-family:system-ui,sans-serif;pointer-events:none}
+.eira-low-battery{animation:eira-battery-pulse 1.6s ease-in-out 4}
+@keyframes eira-battery-pulse{50%{opacity:.48}}
+.narrative-scene .eira-mobile-range{display:none}
+@media(max-width:600px){.narrative-scene .eira-mobile-range{display:block;color:#9e332d;font-weight:700;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.eira-low-battery{animation:none}}
