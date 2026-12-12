@@ -92,6 +92,30 @@ test('illustrated Punavuori uses its own artwork and shared snowbank throughout 
   assert.equal(s.clicks,punavuori.roof+punavuori.bank);
 });
 
-test('unfinished neighbourhoods retain the existing fallback renderer',()=>{
-  for(const t of targets.filter(t=>!['kallio','pasila','toolo','punavuori'].includes(t.id))) assert.equal(illustratedScene(t,initial()),null);
+test('illustrated Eira uses its own artwork and shared snowbank throughout clearing and resuming',()=>{
+  const eira=targets.find(t=>t.id==='eira');
+  let s=begin({...initial(),completed:[kallio.id,'pasila','toolo','punavuori']},eira.id);
+  const html=illustratedScene(eira,s);
+  for(const path of Object.values(illustratedAssets.eira)) assert.ok(html.includes(path));
+  assert.ok(html.includes('assets/backgrounds/eira.webp'));
+  assert.ok(html.includes('assets/cars/luxury_ev.png'));
+  assert.ok(html.includes('assets/snow/luxury_ev_snow.png'));
+  assert.ok(html.includes('assets/snow/snowbank.png'));
+  assert.match(html,/data-clear="bank" disabled/);
+  s=clear(s,'roof');
+  assert.notEqual(illustratedScene(eira,s),html);
+  while(s.roof) s=clear(s,'roof');
+  assert.doesNotMatch(illustratedScene(eira,s),/class="sprite roof-snow"/);
+  s=clear(s,'bank');
+  assert.ok(illustratedScene(eira,s).includes(`scaleY(${s.bank/eira.bank})`));
+  assert.equal(illustratedScene(eira,begin(pause(s),eira.id)),illustratedScene(eira,s));
+  while(s.bank) s=clear(s,'bank');
+  assert.doesNotMatch(illustratedScene(eira,s),/class="sprite bank-snow"/);
+  assert.equal(s.clicks,eira.roof+eira.bank);
+});
+
+test('all five targets have illustrated artwork; unknown targets retain fallback',()=>{
+  assert.deepEqual(Object.keys(illustratedAssets).sort(),targets.map(t=>t.id).sort());
+  for(const t of targets) assert.ok(illustratedScene(t,{...initial(),roof:t.roof,bank:t.bank}));
+  assert.equal(illustratedScene({id:'unknown'},initial()),null);
 });
