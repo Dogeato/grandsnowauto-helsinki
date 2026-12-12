@@ -48,3 +48,17 @@
 .victory-plough{display:block;width:min(100%,320px);height:auto;aspect-ratio:1;object-fit:contain;margin:0 auto 12px}
 @media(max-width:450px){.equipment-item{gap:7px;padding:8px;grid-template-columns:60px minmax(0,1fr) auto}.equipment-info small{font-size:12px}.equipment-item button{padding:8px 7px;font-size:13px}}
 @media(max-width:340px){.equipment-item{grid-template-columns:60px minmax(0,1fr)}.equipment-item button{grid-column:2;justify-self:start}}
+
+/* v0.5.0: Kallio fictional municipal commendation. */
+.kallio-certificate{padding:clamp(14px,4vw,32px);background:#fffae9;border:4px double #aa925b;color:#203849;overflow-wrap:break-word}
+.certificate-crest{display:block;width:clamp(76px,16vw,112px);height:auto;aspect-ratio:1;object-fit:contain;margin:0 auto 10px}
+.certificate-authority{font-size:clamp(10px,2.4vw,13px);font-weight:700;letter-spacing:.08em;line-height:1.55;border-bottom:1px solid #aa925b;padding-bottom:12px;margin-bottom:14px}
+.kallio-certificate h3{font-family:Georgia,serif;font-size:clamp(22px,5vw,34px);line-height:1.15;text-transform:uppercase;letter-spacing:.025em;margin-bottom:10px}
+.certificate-subtitle{font-family:Georgia,serif;font-style:italic;color:#78643c;font-size:clamp(15px,3vw,19px);margin-bottom:20px}
+.kallio-certificate>p:not(.certificate-disclaimer){max-width:54ch;margin-left:auto;margin-right:auto}
+.certificate-endorsement{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,32px);margin:18px auto 12px;max-width:400px}
+.certificate-signatory{flex:1;min-width:0;font-size:12px;color:#526b7a;line-height:1.4}
+.certificate-signature{display:block;width:min(100%,150px);height:auto;color:#245d79;margin:0 auto 6px}
+.certificate-stamp{display:block;width:clamp(76px,20vw,120px);height:auto;aspect-ratio:1;object-fit:contain;flex-shrink:0}
+.kallio-certificate .certificate-disclaimer{font-size:11px;line-height:1.4;color:#74664d;border-top:1px solid #d5c7a6;padding-top:10px;margin:0}
+@media(max-width:340px){.certificate-endorsement{flex-wrap:wrap}.certificate-signatory{flex-basis:100%}}
