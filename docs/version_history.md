@@ -15,3 +15,11 @@
 - Updated Eira's target vehicle to a luxury electric saloon.
 - Extended regression tests to cover all five illustrated gameplay scenes.
 - Preserved existing gameplay mechanics, equipment balancing, scoring and saved progress.
+
+0.4.0 – Strategic map and illustrated equipment shop
+- Integrated a stylised Helsinki map with dynamic target markers and OpenStreetMap attribution.
+- Made all five targets available from the beginning, with independent saved snow removal progress.
+- Preserved existing saved runs and personal records through save migration.
+- Added five equipment illustrations, purchase status and current tool power to the shop.
+- Added the municipal snowplough illustration to the victory screen.
+- Retained equipment balancing, scoring and victory conditions.

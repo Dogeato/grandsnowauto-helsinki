@@ -32,3 +32,19 @@
 .map-marker:not(:disabled):hover .marker-label{background:#ffedc5}
 .map-attribution{text-align:right;font-size:11px;color:#526b7a;margin-top:5px;line-height:1.4}
 .map-attribution a{color:#365a70}
+
+/* WP4.3: illustrated equipment shop and victory reward. */
+.shop-summary{padding:10px 12px;background:#d6e8ef;border-radius:9px}
+.shop-summary small{display:block;color:#365a70}
+.equipment-item{display:grid;grid-template-columns:clamp(64px,15vw,96px) minmax(0,1fr) auto;gap:12px;align-items:center}
+.equipment-icon{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.equipment-info{min-width:0;overflow-wrap:anywhere}
+.equipment-info b{display:block;line-height:1.3}
+.equipment-status{margin-top:3px}
+.equipment-item button{white-space:nowrap;min-height:44px}
+.equipment-owned{background:#e5f1ee}
+.equipment-owned button:disabled{background:#348278;opacity:1}
+.equipment-final{border:2px solid #e8ba52;background:#fff8e6}
+.victory-plough{display:block;width:min(100%,320px);height:auto;aspect-ratio:1;object-fit:contain;margin:0 auto 12px}
+@media(max-width:450px){.equipment-item{gap:7px;padding:8px;grid-template-columns:60px minmax(0,1fr) auto}.equipment-info small{font-size:12px}.equipment-item button{padding:8px 7px;font-size:13px}}
+@media(max-width:340px){.equipment-item{grid-template-columns:60px minmax(0,1fr)}.equipment-item button{grid-column:2;justify-self:start}}
