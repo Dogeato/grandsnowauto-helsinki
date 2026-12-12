@@ -13,7 +13,7 @@ test('Kallio certificate uses both assets and readable document text',()=>{
 });
 test('Kallio receives the certificate; unfinished encounters retain existing text',()=>{
   assert.equal(narrativeEncounter({id:'kallio',event:'old text'}),kallioCertificate());
-  for(const id of ['punavuori','eira']){
+  for(const id of ['eira']){
     assert.equal(narrativeEncounter({id,event:'Existing outcome'}),'<p>Existing outcome</p>');
   }
 });

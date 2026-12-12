@@ -1,3 +1,5 @@
+import {punavuoriLivestream} from './livestream.js';
+
 // Narrative presentation only: rewards and progression remain in the engine.
 export const kallioCertificateCopy = Object.freeze({
   authority: 'CITY OF HELSINKI',
@@ -51,5 +53,6 @@ export function narrativeEncounter(target){
   if(target.id === 'kallio') return kallioCertificate();
   if(target.id === 'pasila') return pasilaGetaway(target);
   if(target.id === 'toolo') return tooloApprehended(target);
+  if(target.id === 'punavuori') return punavuoriLivestream();
   return `<p>${target.event}</p>`;
 }

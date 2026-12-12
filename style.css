@@ -71,3 +71,17 @@
 
 /* WP5.3: resident dialogue, separate from the artwork. */
 .narrative-scene .narrative-dialogue{padding:12px 16px;background:#edf4f7;border-left:3px solid #245d79;border-radius:8px;font-weight:600;text-align:left}
+
+/* WP5.4: fictional portrait livestream. */
+.livestream{display:block;max-width:380px;margin:0 auto;background:#152733;color:#fff;border-radius:14px;padding:12px;text-align:left;overflow:hidden}
+.live-header,.live-stats{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:10px}
+.live-header>div{flex:1;min-width:0;overflow-wrap:anywhere}.live-header small,.live-disclaimer{display:block;color:#afc7d6;font-size:12px}
+.live-avatar{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#326b88;color:#fff;font-weight:700}
+.live-badge{background:#b5473c;color:#fff;border-radius:5px;padding:3px 8px;font-size:12px;font-weight:800;animation:live-pulse 1.4s ease-in-out 6}
+.live-video{position:relative;overflow:hidden;border-radius:9px;background:#d6e8ef}.live-video img{display:block;width:100%;height:auto}
+.live-stats{font-size:13px;margin:10px 0}.live-comments{list-style:none;padding:0;margin:0;border-top:1px solid #456174;min-height:0}
+.live-comments li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;font-size:14px;overflow-wrap:anywhere}.live-comments li[hidden]{display:none}.live-comments li>div{min-width:0}.live-comments b{display:block;color:#afc7d6;font-size:12px}.live-comments li:nth-child(2n) .live-avatar{background:#348278}
+.live-hearts{position:absolute;right:12px;bottom:0;pointer-events:none;color:#ed637d;font-size:26px}.live-hearts span{position:absolute;bottom:0;right:0;opacity:0;animation:live-heart 2.4s ease-out 3}.live-hearts span:nth-child(2){right:20px;animation-delay:.7s}.live-hearts span:nth-child(3){right:5px;animation-delay:1.4s}
+@keyframes live-heart{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-145px)}}
+@keyframes live-pulse{50%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){.live-badge,.live-hearts span{animation:none}}
