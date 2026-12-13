@@ -31,7 +31,7 @@ export function createPrivacy({analytics,translate,escape,env=globalThis}){
       <nav class="privacy-tabs" aria-label="${h('settings')}">${tabNames.map(name=>`<button type="button" data-privacy-tab="${name}" aria-pressed="${name===panel}">${h(name+'_tab')}</button>`).join('')}</nav>
       <div class="privacy-content">
         <section ${panel==='consent'?'':'hidden'}>
-          <h3>${h('choices')}</h3><p>${h('intro')}</p><p>${h('no_ads')}</p>${controller()}
+          <h3>${h('choices')}</h3><p>${h('intro')}</p><p>${h('no_ads')}</p>
           <label class="privacy-category"><span><b>${h('essential')}</b><small>${h('essential_short')}</small></span><input type="checkbox" checked disabled aria-label="${h('essential')}"></label>
           <label class="privacy-category"><span><b>${h('analytics')}</b><small>${h('analytics_short')}</small></span><input type="checkbox" data-privacy-analytics ${selected?'checked':''} aria-label="${h('analytics')}"></label>
           <p class="privacy-note">${h('choice_note')}</p>

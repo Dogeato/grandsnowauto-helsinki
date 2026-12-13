@@ -57,10 +57,20 @@ test('persistence failure does not prevent withdrawal and is reported in the dia
   assert.equal(h.dialog.open,true);assert.match(h.dialog.innerHTML,/role="status" >privacy.save_failed/);
 });
 
-test('controller and contact are available before consent and in the notice',()=>{
+test('controller identity is in consent small print and full contact only in privacy notice',()=>{
   const h=harness();h.p.refresh();
-  assert.match(h.dialog.innerHTML,/privacy\.controller_details/);
-  assert.match(h.dialog.innerHTML,/mailto:asiakaspalvelu@dogeato\.fi/);
-  assert.equal((h.dialog.innerHTML.match(/privacy\.controller_details/g)||[]).length,2);
+  const sections=()=>[...h.dialog.innerHTML.matchAll(/<section ([^>]*)>([\s\S]*?)<\/section>/g)];
+  let [consent,storage,notice]=sections();
+  assert.equal(consent[1],'');
+  assert.match(consent[2],/<p class="privacy-note">privacy\.choice_note<\/p>/);
+  for(const section of [consent,storage])assert.doesNotMatch(section[2],/privacy\.controller_details|mailto:/);
+  assert.equal(notice[1],'hidden');
+  assert.match(notice[2],/privacy\.controller_details/);
+  assert.match(notice[2],/mailto:asiakaspalvelu@dogeato\.fi/);
+  assert.equal((h.dialog.innerHTML.match(/privacy\.controller_details/g)||[]).length,1);
+  h.click(undefined,'notice');
+  [consent,storage,notice]=sections();
+  assert.equal(consent[1],'hidden');assert.equal(notice[1],'');
   assert.deepEqual(h.calls,[false]);
+  assert.equal(POLICY_VERSION,2);
 });

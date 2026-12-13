@@ -14,7 +14,7 @@
     "essential_short": "Pelitallennukset, ennätykset, kieli- ja tietosuoja-asetukset",
     "analytics": "Tilastolliset",
     "analytics_short": "Valinnainen GoatCounter-pelianalytiikka",
-    "choice_note": "Analytiikka on pois käytöstä, kunnes annat suostumuksesi. Voit muuttaa valintaasi milloin tahansa alatunnisteen tietosuoja-asetuksista. Myös selaimen Do Not Track- ja Global Privacy Control -asetukset estävät analytiikan.",
+    "choice_note": "Analytiikka on pois käytöstä, kunnes annat suostumuksesi. Voit muuttaa valintaasi milloin tahansa alatunnisteen tietosuoja-asetuksista. Myös selaimen Do Not Track- ja Global Privacy Control -asetukset estävät analytiikan. Rekisterinpitäjä on Dogeato Oy, jonka yhteystiedot löydät tietosuojaselosteesta.",
     "necessary_only": "Vain välttämättömät",
     "accept_all": "Hyväksy kaikki",
     "save": "Tallenna valinnat",
