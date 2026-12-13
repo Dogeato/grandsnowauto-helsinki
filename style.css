@@ -102,3 +102,9 @@
 .language-switch button{font-size:13px;min-width:44px;min-height:44px;padding:8px;background:#fff;color:#245d79;border:1px solid #245d79}
 .language-switch button[aria-pressed="true"]{background:#245d79;color:#fff}
 #language-error{font-size:13px;color:#9e332d}
+
+/* WP6.4A: square achievement preview, generated only on victory. */
+.achievement-preview{margin:20px auto 0;max-width:540px;text-align:center}
+.achievement-preview canvas{display:block;width:100%;height:auto;border-radius:12px}
+.achievement-preview canvas[hidden]{display:none}
+.achievement-preview [data-achievement-status]{font-size:14px;color:#526b7a}

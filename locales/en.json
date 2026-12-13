@@ -191,5 +191,15 @@
     "best_cash": "Higher is better. Personal best: {amount}.",
     "comment": "They have it easy in Vice City.",
     "plough_alt": "Your new yellow municipal snowplough"
+  },
+  "achievement": {
+    "unlocked": "ACHIEVEMENT UNLOCKED",
+    "summary": "{count} cars stolen · 1 snowplough acquired",
+    "challenge": "Can you beat my score?",
+    "preview": "Your achievement card",
+    "loading": "Preparing your achievement card…",
+    "error": "Could not create the achievement card. Refresh to try again.",
+    "preview_aria": "{title}. Snow removal time: {minutes}. Cash remaining: {cash}.",
+    "message": "I became a Municipal Crime Lord in GrandSnowAuto Helsinki! ❄️\n🚗 {count} cars stolen\n⏱️ {minutes}\n💰 {cash} remaining\nCan you beat my score?\n{url}"
   }
 }

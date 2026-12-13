@@ -191,5 +191,15 @@
     "best_cash": "Mitä enemmän, sen parempi. Oma ennätys: {amount}.",
     "comment": "Ne pääsevät kyllä helpolla Vice Cityssä.",
     "plough_alt": "Uusi keltainen kaupungin lumiaurasi"
+  },
+  "achievement": {
+    "unlocked": "SAAVUTUS AVATTU",
+    "summary": "{count} autoa varastettu · 1 lumiaura hankittu",
+    "challenge": "Pystytkö parempaan?",
+    "preview": "Saavutuskorttisi",
+    "loading": "Luodaan saavutuskorttia…",
+    "error": "Saavutuskortin luominen epäonnistui. Päivitä sivu ja yritä uudelleen.",
+    "preview_aria": "{title}. Lumitöihin käytetty aika: {minutes}. Rahaa jäljellä: {cash}.",
+    "message": "Minusta tuli kunnallinen rikospomo GrandSnowAuto Helsingissä! ❄️\n🚗 {count} autoa varastettu\n⏱️ {minutes}\n💰 Rahaa jäljellä {cash}\nPystytkö parempaan?\n{url}"
   }
 }

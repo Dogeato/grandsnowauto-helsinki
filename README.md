@@ -15,6 +15,9 @@ Player-facing text lives in `locales/en.json` and `locales/fi.json`. Edit the JS
 
 `localization.js` loads the catalogue relative to its own module URL, interpolates named values, escapes text for HTML/SVG and formats currency and numbers. English is the fallback language. Initial selection uses a valid `?lang=fi` or `?lang=en` URL parameter, then the saved language preference, then the browser’s primary language (Finnish or English otherwise). Use FI/EN in the header to change language without restarting. The selection is stored separately from game progress. A language change restarts the short fictional livestream animation if it is visible. Game IDs, rewards, snow quantities, purchases and saves are language-independent.
 
+## Achievement card
+The victory screen generates a localized 1080 × 1080 Canvas achievement preview using the original logo and snowplough artwork. It displays the current completed run, not personal bests. `achievement_card.js` provides PNG Blob export and localized sharing text with the public language-specific URL; sharing controls follow in WP6.4B. No card artwork is loaded by the generator during ordinary gameplay.
+
 ## Cache revisions
 The generated block in `index.html` gives the stylesheet and every root-level runtime JavaScript module the same content-based cache revision using a browser import map. Both localization catalogues inherit that revision from `localization.js` and are revalidated on fetch. Images retain their normal browser caching. Use a modern browser with import-map and JavaScript module support.
 
