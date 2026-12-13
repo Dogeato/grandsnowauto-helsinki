@@ -31,13 +31,17 @@
 - Added Eira’s luxury electric vehicle interior with a 3 km remaining-range dashboard.
 - Preserved rewards, equipment balancing, saved progress and personal records.
 
-0.6.0 – Scoring and social sharing (in development)
+0.6.0 – Localization, social sharing and performance optimisation
 - Established the public GitHub Pages deployment.
 - Replaced player-facing click counts with simulated snow-removal minutes, retaining scoring rules and saved records.
 - Increased snow-removal control label readability on mobile.
 - Added English and Finnish localization, language selection, persistent preference and language-specific game links.
 - Localized the narrative scenes, including the approval stamp and EV dashboard; refined Finnish translations and disclosed AI-generated graphics.
 - Added a generated content-based cache revision for JavaScript, CSS and localization catalogues while preserving normal graphical asset caching.
-
-WP6.5B – Asset optimisation
-- Optimized production artwork using quality-90 WebP, retaining dimensions and transparency; preserved PNG achievement export.
+- Introduced localized 1080 × 1080 achievement cards featuring the original game artwork and completed playthrough scores.
+- Added native achievement sharing, PNG image downloads and localized challenge messages with public game links.
+- Implemented browser-compatible sharing and clipboard fallbacks without external dependencies.
+- Optimized production artwork using quality-90 WebP, reducing the total graphical asset inventory by approximately 85% while preserving original image dimensions and transparency.
+- Preserved PNG achievement card export despite the migration of production artwork to WebP.
+- Verified gameplay, localization, sharing and optimized artwork on desktop and mobile.
+- Preserved existing gameplay mechanics, equipment balancing, saved progress and personal records.

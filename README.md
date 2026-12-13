@@ -1,4 +1,4 @@
-# GrandSnowAuto Helsinki — 0.5.0
+# GrandSnowAuto Helsinki — 0.6.0
 
 An unofficial cartoon winter satire. Playable browser-game prototype. No runtime dependencies or backend. The game’s original cartoon illustrations were created specifically for GrandSnowAuto Helsinki using generative AI.
 
@@ -16,7 +16,7 @@ Player-facing text lives in `locales/en.json` and `locales/fi.json`. Edit the JS
 `localization.js` loads the catalogue relative to its own module URL, interpolates named values, escapes text for HTML/SVG and formats currency and numbers. English is the fallback language. Initial selection uses a valid `?lang=fi` or `?lang=en` URL parameter, then the saved language preference, then the browser’s primary language (Finnish or English otherwise). Use FI/EN in the header to change language without restarting. The selection is stored separately from game progress. A language change restarts the short fictional livestream animation if it is visible. Game IDs, rewards, snow quantities, purchases and saves are language-independent.
 
 ## Achievement card
-The victory screen generates a localized 1080 × 1080 Canvas achievement preview using the original logo and snowplough artwork. It displays the current completed run, not personal bests. `achievement_card.js` provides PNG Blob export and localized sharing text with the public language-specific URL; sharing controls follow in WP6.4B. No card artwork is loaded by the generator during ordinary gameplay.
+The victory screen generates a localized 1080 × 1080 Canvas achievement preview using the original logo and snowplough artwork. It displays the current completed run, not personal bests. `achievement_card.js` provides PNG Blob export and localized sharing text with the public language-specific URL. No card artwork is loaded by the generator during ordinary gameplay.
 
 ## Sharing achievements
 On victory, the localized achievement card can be shared through the device's native share sheet where supported. The game prepares a PNG before sharing; browsers that cannot share files may share the challenge and public link instead. Save image downloads the 1080 × 1080 PNG independently. Copy challenge copies the localized message and language-specific public URL; if clipboard access is unavailable, the text is offered for manual copying. Native sharing requires browser support and a secure context (HTTPS or localhost); receiving apps may omit parts of the payload. No social media SDK or account is required by the game.
