@@ -17,16 +17,21 @@ export function gameplayEvents(previous,next){
   return events;
 }
 export function createAnalytics(env=globalThis){
-  let phase='idle',pending=[];
-  const enabled=()=>isAnalyticsEnabled(env.location,env.navigator);
+  // Consent is explicit, never inferred from gameplay or an existing save.
+  let consent=false,phase='idle',pending=[],visitSent=false;
+  const enabled=()=>consent && isAnalyticsEnabled(env.location,env.navigator);
   function send(payload){
+    if(!enabled())return;
     try{env.goatcounter?.count?.(payload);}catch{/* Analytics never blocks gameplay. */}
+  }
+  function sendVisit(){
+    if(visitSent||!enabled())return;
+    visitSent=true;send(visit);
   }
   function fail(){phase='failed';pending=[];}
   function initialize(){
-    if(phase!=='idle')return;
-    if(!enabled()){fail();return;}
-    phase='loading';pending=[visit];
+    if(!enabled()||phase!=='idle')return;
+    phase='loading';
     try{
       const script=env.document.createElement('script');
       script.async=true;
@@ -34,22 +39,34 @@ export function createAnalytics(env=globalThis){
       script.setAttribute('data-goatcounter-settings',JSON.stringify({no_onload:true}));
       script.onload=()=>{
         if(phase!=='loading')return;
-        if(!enabled()||typeof env.goatcounter?.count!=='function'){fail();return;}
+        if(typeof env.goatcounter?.count!=='function'){fail();return;}
+        // A withdrawal while the script is loading clears the queue. The
+        // loaded library is inert: automatic pageview collection is disabled.
         phase='ready';const batch=pending;pending=[];
+        if(!enabled())return;
+        sendVisit();
         for(const payload of batch)send(payload);
       };
-      script.onerror=fail;
+      script.onerror=()=>{if(phase==='loading')fail();};
       script.src='https://gc.zgo.at/count.js';
       env.document.head.appendChild(script);
     }catch{fail();}
   }
+  function setConsent(allowed){
+    const previous=consent;
+    consent=allowed===true;
+    if(!enabled()){pending=[];return;}
+    if(phase==='failed'&&!previous)phase='idle';
+    if(phase==='ready')sendVisit();
+    else initialize();
+  }
   function trackTransition(previous,next){
-    if(!enabled())return;
+    if(!enabled()){pending=[];return;}
     for(const name of gameplayEvents(previous,next)){
       if(phase==='ready')send(event(name));
       else if(phase==='loading'&&pending.length<100)pending.push(event(name));
     }
   }
-  return {initialize,trackTransition};
+  return {setConsent,trackTransition};
 }
 export const analytics=createAnalytics();

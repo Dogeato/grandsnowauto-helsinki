@@ -38,7 +38,7 @@ test('static HTML text and alternative text bindings resolve to English catalogu
   const html=await readFile(new URL('./index.html',import.meta.url),'utf8');
   const keys=[...html.matchAll(/data-i18n(?:-alt)?="([^"]+)"/g)].map(match=>match[1]);
   const version=html.match(/data-version="([^"]+)"/)[1];
-  assert.deepEqual(keys.sort(),['footer.disclaimer','footer.restart','header.eyebrow','header.logo_alt','header.tagline']);
+  assert.deepEqual(keys.sort(),['footer.disclaimer','footer.restart','header.eyebrow','header.logo_alt','header.tagline','privacy.settings']);
   for(const key of keys)assert.ok(tr(key,{version}));
   assert.match(html,/<html lang="en">/);
 });

@@ -8,7 +8,8 @@ import {sharingControls,bindAchievementSharing} from './achievement_sharing.js';
 import {narrativeEncounter} from './narrative_encounters.js';
 import {initial,power,available,begin,clear,steal,buy,pause,records,migrateSave,remaining,hasProgress} from './engine.js';
 import {analytics} from './analytics.js';
-analytics.initialize();
+import {createPrivacy} from './privacy.js';
+const privacy=createPrivacy({analytics,translate:tr,escape:escapeHtml});
 const KEY='gsa-helsinki-v2', BEST='gsa-helsinki-best-v2', BEST_CASH='gsa-helsinki-best-cash-v2';
 let s=initial(),best=null,bestCash=null;try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.completed)&&Array.isArray(saved.owned)&&Number.isFinite(saved.clicks))s=migrateSave(saved);best=JSON.parse(localStorage.getItem(BEST));bestCash=JSON.parse(localStorage.getItem(BEST_CASH));}catch{}
 let view=s.finished?'win':s.active?'theft':'map',last=null;
@@ -57,6 +58,7 @@ function renderChrome(){
   for(const element of document.querySelectorAll('[data-i18n-alt]')){
     element.alt=tr(element.dataset.i18nAlt);
   }
+  privacy.refresh();
 }
 function render(){
   const focused=document.activeElement;const clearKind=focused?.dataset?.clear;

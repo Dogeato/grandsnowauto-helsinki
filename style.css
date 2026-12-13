@@ -117,3 +117,27 @@
 .achievement-sharing button{min-height:44px}
 .achievement-sharing [data-sharing-status]{font-size:14px;color:#365a70;margin:0;min-height:1.5em}
 .achievement-sharing textarea{width:100%;font:inherit;padding:8px;resize:vertical;border:1px solid #7895a9;border-radius:8px}
+
+/* WP6.8C: accessible privacy preferences; acceptance and refusal use identical styling. */
+#privacy-dialog{box-sizing:border-box;width:min(680px,calc(100% - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:18px;border:1px solid #7895a9;border-radius:15px;background:#fff;color:#203849;overflow:auto;box-shadow:0 12px 40px #102e4340}
+#privacy-dialog[open]{display:flex;flex-direction:column;gap:12px}
+#privacy-dialog::backdrop{background:#102e4370}
+#privacy-dialog [hidden]{display:none}
+.privacy-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.privacy-heading h2{margin:0;font-size:clamp(20px,5vw,25px)}
+.privacy-close{font-size:25px;min-width:44px;min-height:44px;text-decoration:none}
+.privacy-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex-shrink:0}
+.privacy-tabs button{min-width:0;min-height:44px;padding:8px 4px;font-size:14px;background:#edf4f7;color:#245d79;overflow-wrap:anywhere}
+.privacy-tabs button[aria-pressed="true"]{background:#245d79;color:#fff}
+.privacy-content{min-height:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.privacy-content h3{margin:6px 0 8px}
+.privacy-category{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #d5e6ee;cursor:pointer}
+.privacy-category small{display:block;color:#526b7a;font-size:13px}
+.privacy-category input{width:25px;height:25px;flex-shrink:0;accent-color:#245d79}
+.privacy-note{color:#526b7a;font-size:13px;margin:0}
+.privacy-links{display:grid;gap:4px}
+.privacy-links a{color:#245d79}
+.privacy-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex-shrink:0}
+.privacy-actions button{background:#245d79;color:#fff;min-width:0;min-height:48px;padding:10px 8px;overflow-wrap:anywhere;font-size:15px}
+.privacy-actions .privacy-save{grid-column:1/-1;background:#fff;color:#245d79;border:1px solid #245d79}
+@media(max-width:450px){#privacy-dialog{padding:12px;gap:9px}.privacy-tabs button{font-size:12px}.privacy-actions button{font-size:14px}}
