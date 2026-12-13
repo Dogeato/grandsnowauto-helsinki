@@ -46,7 +46,21 @@
 - Verified gameplay, localization, sharing and optimized artwork on desktop and mobile.
 - Preserved existing gameplay mechanics, equipment balancing, saved progress and personal records.
 
-0.7.0 Analytics and gameplay balancing (work in progress)
+0.7.0 – Gameplay analytics and strategic balancing
+
+### Gameplay analytics
+
+- Integrated GoatCounter for privacy-conscious aggregate website and gameplay analytics.
+- Added tracking of website visits, newly started playthroughs and successfully completed playthroughs.
+- Implemented state-transition-based gameplay event tracking, preventing duplicate start and completion events when refreshing or resuming saved games.
+- Enabled counting of multiple playthroughs within the same browser session.
+- Excluded local development sessions and respected browser Do Not Track and Global Privacy Control preferences.
+- Kept aggregate analytics private, without introducing a public counter or online leaderboard.
+- Verified live analytics on GitHub Pages and confirmed that gameplay remains functional when analytics requests are blocked.
+- Added automated analytics regression tests and privacy documentation.
+
+### Gameplay balancing
+
 - Increased the Pasila snowbank size from 35 to 55 and the snow blower price from €400 to €500.
 - Introduced a strategic advantage for non-linear neighbourhood progression, improving replayability and competitive score sharing.
 - Conventional neighbourhood progression remains competitive at 91 minutes, while the theoretical minimum is 85 minutes.

@@ -89,7 +89,7 @@ function browser(context,saved,best=82,bestCash=3350){
   elements['language-switch']={querySelectorAll:()=>buttons,setAttribute(key,value){this[key]=value;}};
   elements['language-error']={hidden:true,textContent:''};
   const chrome=[
-    {dataset:{i18n:'header.eyebrow',version:'0.6.0'}},
+    {dataset:{i18n:'header.eyebrow',version:'0.7.0'}},
     {dataset:{i18n:'header.tagline'}},
     {dataset:{i18n:'footer.disclaimer'}},
     Object.assign(elements.reset,{dataset:{i18n:'footer.restart'}})
@@ -149,7 +149,7 @@ test('localized game renders an existing run, keeps records and completes a thef
   const {elements:e}=b;
   assert.deepEqual(b.saved(),saved);
   assert.equal(b.doc.documentElement.lang,'en');
-  assert.equal(b.chrome[0].textContent,'37 CM OF TROUBLE · PROTOTYPE 0.6.0');
+  assert.equal(b.chrome[0].textContent,'37 CM OF TROUBLE · PROTOTYPE 0.7.0');
   assert.equal(b.chrome[1].textContent,'Organised crime. Disorganised snow removal.');
   assert.equal(b.logo.alt,'GrandSnowAuto Helsinki — 37 cm of Trouble');
   assert.equal(e.reset.textContent,'Restart run');

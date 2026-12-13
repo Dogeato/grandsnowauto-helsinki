@@ -1,4 +1,4 @@
-# GrandSnowAuto Helsinki — 0.6.0
+# GrandSnowAuto Helsinki — 0.7.0
 
 An unofficial cartoon winter satire. Playable browser-game prototype. No dedicated game backend or build process. The game’s original cartoon illustrations were created specifically for GrandSnowAuto Helsinki using generative AI.
 
@@ -32,7 +32,7 @@ GitHub Pages still controls the caching and propagation of `index.html`. Once th
 GrandSnowAuto Helsinki uses GoatCounter for privacy-conscious aggregate gameplay analytics. The game records website visits, newly started playthroughs and successfully completed playthroughs. Refreshing or resuming an existing game does not generate additional gameplay events. No individual scores, cash balances, saved-game contents or persistent player identifiers are transmitted by the game. GoatCounter processes technical visitor information to produce aggregate statistics without requiring tracking cookies. Analytics are enabled only on the public deployment. Local development sessions are excluded, and browser Do Not Track and Global Privacy Control preferences are respected. Analytics failures do not interfere with gameplay. Aggregate statistics are currently private, and no public playthrough counter or online leaderboard is provided. For more information, see [GoatCounter's privacy policy](https://www.goatcounter.com/privacy).
 
 ## Tests
-With Node.js 18+: `npm test` (no install required). Tests cover game rules, completion without upgrades, optimal score under current data, saved progress, map and equipment rendering, illustrated scenes, narrative encounters, simulated livestream timing, localization and cache revision consistency.
+With Node.js 18+: `npm test` (no install required). Tests cover game rules, completion without upgrades, exhaustive route optimization, strategic neighbourhood progression, saved progress and record versioning, map and equipment rendering, illustrated scenes, narrative encounters, simulated livestream timing, localization, achievement card generation, sharing and browser fallbacks, gameplay analytics and cache revision consistency.
 
 ## Publish
 Create a public GitHub repository, put these files at the root of main, then select Settings > Pages > Deploy from a branch > main > /(root). The resulting Pages URL is shown in Settings. No build step.
