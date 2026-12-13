@@ -5,7 +5,7 @@ export const equipmentArt=id=>`assets/equipment/${id}.png`;
 const money=n=>'€'+n.toLocaleString('en-GB');
 
 export function equipmentShop(s){
-  return `<h2>Equipment shop</h2><p>Best owned tool is selected automatically. Spend money to reduce clicks, or save cash to maximise profit.</p>
+  return `<h2>Equipment shop</h2><p>Best owned tool is selected automatically. Spend money to save time, or save cash to maximise profit.</p>
   <div class="shop-summary"><b>Available cash: ${money(s.cash)}</b><small>Current brush power: ×${power(s,'roof')} · Digging power: ×${power(s,'bank')}</small></div>
   <div class="shop">${equipment.map(e=>{
     const owned=s.owned.includes(e.id), enabled=canBuy(s,e.id);

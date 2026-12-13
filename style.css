@@ -10,7 +10,7 @@
 .illustrated .hit{border:0;box-shadow:none;background:transparent;touch-action:manipulation}
 .illustrated .hit.roof{left:22%;top:38%;width:56%;height:32%}
 .illustrated .hit.bank{left:22%;top:62%;width:56%;height:35%}
-.illustrated .hit span{background:#102e43e8;color:#fff;font-size:clamp(11px,2.5vw,14px);padding:4px 9px;white-space:nowrap;box-shadow:0 1px 4px #102e4340}
+.illustrated .hit span{background:#102e43e8;color:#fff;font-size:clamp(13px,3vw,16px);padding:4px 9px;white-space:nowrap;box-shadow:0 1px 4px #102e4340}
 .illustrated .hit:hover span{background:#285267}
 .illustrated .hit:focus-visible{outline:3px solid #ffb627;outline-offset:-3px}
 .snow-burst{position:absolute;pointer-events:none;z-index:5}
