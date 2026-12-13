@@ -1,3 +1,5 @@
+import {h} from './localization.js';
+
 // All sprite layers share one 3:2 canvas; background uses a 16:9 canvas.
 export const illustratedAssets = {
   kallio: {background:'assets/backgrounds/kallio.webp', car:'assets/cars/toyota.png', roof:'assets/snow/toyota_snow.png', bank:'assets/snow/snowbank.png'},
@@ -25,8 +27,8 @@ export function illustratedScene(t,s) {
       ${r>0?`<img class="sprite roof-snow" src="${a.roof}" alt="" draggable="false" style="clip-path:${roofClip(r)}">`:''}
       ${b>0?`<img class="sprite bank-snow" src="${a.bank}" alt="" draggable="false" style="transform:scaleY(${b})">`:''}
     </div>
-    <button class="hit roof" data-clear="roof" ${s.roof?'':'disabled'} aria-label="Clear snow from car"><span>Brush snow</span></button>
-    <button class="hit bank" data-clear="bank" ${!s.roof&&s.bank?'':'disabled'} aria-label="Dig snowbank"><span>Dig snowbank</span></button>
+    <button class="hit roof" data-clear="roof" ${s.roof?'':'disabled'} aria-label="${h('theft.brush_aria')}"><span>${h('theft.brush_label')}</span></button>
+    <button class="hit bank" data-clear="bank" ${!s.roof&&s.bank?'':'disabled'} aria-label="${h('theft.dig_aria')}"><span>${h('theft.dig_label')}</span></button>
   </div>`;
 }
 

@@ -1,10 +1,12 @@
+import {h,escapeHtml,formatNumber as number} from './localization.js';
+
 // A fictional, local-only livestream. No network or player data involved.
 export const comments = [
-  ['punavuorimamma','Can you steal my car next?'],
-  ['helsinki_hipster','Finally someone doing something about the snow.'],
-  ['winter_survivor','Does he take bookings?'],
-  ['kaivopuisto_kalle','How much just for the snow removal?'],
-  ['urban_anni','Someone tag the City of Helsinki.']
+  ['punavuorimamma','narrative.punavuori.comments.punavuorimamma'],
+  ['helsinki_hipster','narrative.punavuori.comments.helsinki_hipster'],
+  ['winter_survivor','narrative.punavuori.comments.winter_survivor'],
+  ['kaivopuisto_kalle','narrative.punavuori.comments.kaivopuisto_kalle'],
+  ['urban_anni','narrative.punavuori.comments.urban_anni']
 ];
 export function streamFrame(tick){
   const step=Math.max(0,Math.min(8,Math.floor(tick)));
@@ -17,15 +19,20 @@ export function playStream(update,{schedule=setInterval,cancel=clearInterval,red
   if(!reduced) timer=schedule(()=>{update(streamFrame(++tick));if(tick>=8)stop();},1000);
   return stop;
 }
+// Keep full localized count phrases, including word order, while preserving bold numbers.
+function liveCount(key,count){
+  return h(key,{count:'{count}'}).replaceAll('{count}',`<b>${escapeHtml(number(count))}</b>`);
+}
 export function punavuoriLivestream(){
+  const initial=streamFrame(0);
   return `<section class="narrative-scene" aria-labelledby="punavuori-encounter-title">
-    <h3 id="punavuori-encounter-title">Going Viral</h3>
+    <h3 id="punavuori-encounter-title">${h('narrative.punavuori.title')}</h3>
     <fictional-livestream class="livestream">
-      <div class="live-header"><span class="live-avatar" aria-hidden="true">P</span><div><b>punavuori_local</b><small>Helsinki, Finland</small></div><span class="live-badge">LIVE</span></div>
-      <div class="live-video"><img src="assets/narrative/punavuori/punavuori_livestream.png" alt="A bystander films the thief beside the freshly cleared luxury SUV in snowy Punavuori."><div class="live-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div></div>
-      <div class="live-stats"><span><b data-viewers>2,847</b> watching</span><span>♥ <b data-likes>1,200</b> likes</span></div>
-      <ul class="live-comments" aria-label="Viewer comments">${comments.map(([name,message],i)=>`<li data-live-comment ${i>=2?'hidden':''}><span class="live-avatar" aria-hidden="true">${name[0].toUpperCase()}</span><div><b>${name}</b><span>${message}</span></div></li>`).join('')}</ul>
-      <small class="live-disclaimer">Fictional livestream</small>
+      <div class="live-header"><span class="live-avatar" aria-hidden="true">P</span><div><b>punavuori_local</b><small>${h('narrative.punavuori.location')}</small></div><span class="live-badge">${h('narrative.punavuori.live')}</span></div>
+      <div class="live-video"><img src="assets/narrative/punavuori/punavuori_livestream.png" alt="${h('narrative.punavuori.image_alt')}"><div class="live-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div></div>
+      <div class="live-stats"><span data-viewers>${liveCount('narrative.punavuori.viewers',initial.viewers)}</span><span>♥ <span data-likes>${liveCount('narrative.punavuori.likes',initial.likes)}</span></span></div>
+      <ul class="live-comments" aria-label="${h('narrative.punavuori.comments_aria')}">${comments.map(([name,key],i)=>`<li data-live-comment ${i>=2?'hidden':''}><span class="live-avatar" aria-hidden="true">${name[0].toUpperCase()}</span><div><b>${name}</b><span>${h(key)}</span></div></li>`).join('')}</ul>
+      <small class="live-disclaimer">${h('narrative.punavuori.disclaimer')}</small>
     </fictional-livestream>
   </section>`;
 }
@@ -38,8 +45,8 @@ if(typeof customElements!=='undefined' && !customElements.get('fictional-livestr
       const rows=[...this.querySelectorAll('[data-live-comment]')];
       if(!viewers||!likes)return;
       this.stopStream=playStream(frame=>{
-        viewers.textContent=frame.viewers.toLocaleString('en-GB');
-        likes.textContent=frame.likes.toLocaleString('en-GB');
+        viewers.innerHTML=liveCount('narrative.punavuori.viewers',frame.viewers);
+        likes.innerHTML=liveCount('narrative.punavuori.likes',frame.likes);
         rows.forEach((row,i)=>{row.hidden=i>=frame.visible;});
       },{reduced:globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false});
     }

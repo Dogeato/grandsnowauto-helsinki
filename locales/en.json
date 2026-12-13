@@ -1,0 +1,191 @@
+{
+  "header": {
+    "eyebrow": "37 CM OF TROUBLE · PROTOTYPE {version}",
+    "logo_alt": "GrandSnowAuto Helsinki — 37 cm of Trouble",
+    "tagline": "Organised crime. Disorganised snow removal."
+  },
+  "footer": {
+    "disclaimer": "Unofficial winter satire · Original cartoon graphics",
+    "restart": "Restart run",
+    "restart_confirm": "Restart this run? Your personal records will be kept."
+  },
+  "common": {
+    "map": "Map",
+    "shop": "Shop",
+    "return_to_map": "Return to map",
+    "upgrade_equipment": "Upgrade equipment",
+    "play_again": "Play again",
+    "completed": "Completed",
+    "locked": "Locked",
+    "resume": "Resume",
+    "available": "Available",
+    "quote": "“{text}”",
+    "minutes": "{minutes} min",
+    "reward": "+{amount}",
+    "power": "Brush power: {roof} · Digging power: {bank}",
+    "cars_stolen": "{count} cars stolen"
+  },
+  "stats": {
+    "cash": "Cash: {amount}",
+    "time_spent": "Time spent: {minutes} min",
+    "cars": "Cars: {count}/{total}",
+    "best_time": "Best time: {minutes} min",
+    "best_cash": "Best cash: {amount}"
+  },
+  "map": {
+    "title": "Choose your next target",
+    "instructions": "Choose any neighbourhood. Upgrade tools between jobs to save time. Each snow removal action takes one in-game minute. Progress is saved separately for each car.",
+    "estimated_time": "{minutes} min estimated",
+    "estimated_remaining": "{minutes} min estimated remaining · Work saved",
+    "target_details": "{car} · {reward} · {status}",
+    "done": "Done",
+    "go": "Go",
+    "all_complete": "All targets complete! Buy the municipal snowplough to finish.",
+    "open_shop": "Open shop",
+    "map_alt": "Stylised winter map of central Helsinki",
+    "marker_label": "{neighbourhood}: {status}",
+    "attribution": "Geographical reference:",
+    "attribution_link": "© OpenStreetMap contributors"
+  },
+  "theft": {
+    "title": "{neighbourhood}: {car}",
+    "clear_car_first": "Clear the car first.",
+    "dig_next": "Now dig out the snowbank.",
+    "car_ready": "The car is ready!",
+    "snow_on_car": "Snow on car",
+    "snowbank": "Snowbank",
+    "brush_label": "Brush snow",
+    "brush_aria": "Clear snow from car",
+    "dig_label": "Dig snowbank",
+    "dig_aria": "Dig snowbank",
+    "steal": "Steal car · {reward}",
+    "visit_shop": "Visit equipment shop",
+    "progress_saved": "Your snow removal progress is saved when you leave."
+  },
+  "shop": {
+    "title": "Equipment shop",
+    "instructions": "Best owned tool is selected automatically. Spend money to save time, or save cash to maximise profit.",
+    "available_cash": "Available cash: {amount}",
+    "current_power": "Current brush power: ×{roof} · Digging power: ×{bank}",
+    "tool_power": "Brush power: ×{roof} · Digging power: ×{bank}",
+    "plough_requirement": "Victory purchase — complete all five thefts",
+    "purchased": "Purchased",
+    "progress": "{count}/{total} cars stolen",
+    "need_more": "Need {amount} more",
+    "available": "Available to buy",
+    "unavailable": "Unavailable",
+    "owned": "✓ Owned",
+    "owned_aria": "{name}: Owned",
+    "buy_aria": "Buy {name} for {price}",
+    "back_to_map": "Back to map"
+  },
+  "targets": {
+    "kallio": {
+      "car": "Rusty compact",
+      "comment": "Apparently I am an entrepreneur in public services now.",
+      "event": "Municipal commendation: thank you for removing that eyesore from the snowplough route."
+    },
+    "pasila": {
+      "car": "Family hatchback",
+      "comment": "Now how do I get out of Pasila?",
+      "event": "Leaving Pasila turns out to be more difficult than stealing the car."
+    },
+    "toolo": {
+      "car": "Executive estate",
+      "comment": "They have it easy in Vice City.",
+      "event": "Young man! You cannot leave this snowbank in the middle of the pavement. You will move it immediately!"
+    },
+    "punavuori": {
+      "car": "Luxury SUV",
+      "comment": "I should start charging for this.",
+      "event": "The theft is being livestreamed."
+    },
+    "eira": {
+      "car": "Luxury electric saloon",
+      "comment": "Almost ready for the Finnish winter.",
+      "event": "Estimated remaining range: 3 km."
+    }
+  },
+  "equipment": {
+    "brush": {
+      "name": "Snow brush"
+    },
+    "shovel": {
+      "name": "Snow shovel"
+    },
+    "probrush": {
+      "name": "Professional snow brush"
+    },
+    "blower": {
+      "name": "Snow blower"
+    },
+    "plough": {
+      "name": "Municipal snowplough"
+    }
+  },
+  "outcome": {
+    "title": "Grand theft successful!"
+  },
+  "narrative": {
+    "kallio": {
+      "authority": "CITY OF HELSINKI",
+      "department": "DEPARTMENT OF WINTER MAINTENANCE",
+      "title": "Certificate of Commendation",
+      "subtitle": "For exceptional contributions to municipal winter maintenance",
+      "body": "The City of Helsinki hereby expresses its gratitude for the voluntary removal of an unsightly vehicle obstructing winter road maintenance operations in Kallio.",
+      "closing": "Your initiative has been noted with appreciation.",
+      "signatory": "Acting Head of Winter Maintenance",
+      "disclaimer": "Fictional commendation · GrandSnowAuto Helsinki · Not an official municipal document",
+      "crest_alt": "Fictional snowplough coat of arms",
+      "stamp_alt": "Helsinki approved"
+    },
+    "pasila": {
+      "title": "The Perfect Getaway",
+      "image_alt": "Two lanes of stationary outbound traffic in snowy Pasila, with empty oncoming lanes and pedestrians crossing above."
+    },
+    "toolo": {
+      "title": "Apprehended in the Act",
+      "image_alt": "An elderly resident reprimands a young man beside a snowbank obstructing the pavement in Töölö."
+    },
+    "eira": {
+      "title": "Range Anxiety",
+      "image_alt": "Inside a luxury electric car overlooking a snowy Eira street.",
+      "dashboard_aria": "Parked, zero kilometres per hour, minus 18 degrees Celsius. Battery critically low: 3 km remaining range.",
+      "speed": "P · 0 km/h",
+      "temperature": "−18°C",
+      "range": "3 km",
+      "range_label": "Remaining range",
+      "battery_line_1": "BATTERY",
+      "battery_line_2": "CRITICALLY",
+      "battery_line_3": "LOW",
+      "mobile_summary": "3 km remaining range · Battery critically low · −18°C"
+    },
+    "punavuori": {
+      "comments": {
+        "punavuorimamma": "Can you steal my car next?",
+        "helsinki_hipster": "Finally someone doing something about the snow.",
+        "winter_survivor": "Does he take bookings?",
+        "kaivopuisto_kalle": "How much just for the snow removal?",
+        "urban_anni": "Someone tag the City of Helsinki."
+      },
+      "title": "Going Viral",
+      "location": "Helsinki, Finland",
+      "live": "LIVE",
+      "image_alt": "A bystander films the thief beside the freshly cleared luxury SUV in snowy Punavuori.",
+      "comments_aria": "Viewer comments",
+      "disclaimer": "Fictional livestream",
+      "viewers": "{count} watching",
+      "likes": "{count} likes"
+    }
+  },
+  "victory": {
+    "title": "Municipal Crime Lord",
+    "congratulations": "Congratulations! You are now qualified to apply for an entry-level position with the City of Helsinki.",
+    "time_label": "Snow removal time",
+    "best_time": "Lower is better. Personal best: {minutes} min.",
+    "cash_label": "Cash remaining",
+    "best_cash": "Higher is better. Personal best: {amount}.",
+    "comment": "They have it easy in Vice City.",
+    "plough_alt": "Your new yellow municipal snowplough"
+  }
+}

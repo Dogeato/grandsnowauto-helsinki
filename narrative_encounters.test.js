@@ -1,3 +1,4 @@
+import {t as tr} from './localization.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {kallioCertificate,narrativeEncounter,kallioCertificateCopy} from './narrative_encounters.js';
@@ -34,11 +35,11 @@ test('Töölö displays its illustration and resident dialogue as separate HTML'
   assert.match(html,/aria-labelledby="toolo-encounter-title"/);
   assert.ok(!html.includes('kallio-certificate'));
 });
-test('Töölö dialogue is supplied by game data and player comment is preserved',async()=>{
+test('Töölö dialogue is supplied by localization and player comment is preserved',async()=>{
   const {targets}=await import('./game_data.js');
   const t=targets.find(t=>t.id==='toolo');
   assert.equal(t.reward,750);
-  assert.equal(t.comment,'They have it easy in Vice City.');
+  assert.equal(tr(`targets.${t.id}.comment`),'They have it easy in Vice City.');
   assert.ok(narrativeEncounter(t).includes('You will move it immediately!'));
 });
 
@@ -52,6 +53,6 @@ test('Eira retains its reward and uses the new winter comment',async()=>{
   const {targets}=await import('./game_data.js');
   const t=targets.find(t=>t.id==='eira');
   assert.equal(t.reward,3000);
-  assert.equal(t.comment,'Almost ready for the Finnish winter.');
+  assert.equal(tr(`targets.${t.id}.comment`),'Almost ready for the Finnish winter.');
   assert.ok(!narrativeEncounter(t).includes('police'));
 });
