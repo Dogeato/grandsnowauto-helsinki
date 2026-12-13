@@ -18,6 +18,9 @@ Player-facing text lives in `locales/en.json` and `locales/fi.json`. Edit the JS
 ## Achievement card
 The victory screen generates a localized 1080 × 1080 Canvas achievement preview using the original logo and snowplough artwork. It displays the current completed run, not personal bests. `achievement_card.js` provides PNG Blob export and localized sharing text with the public language-specific URL; sharing controls follow in WP6.4B. No card artwork is loaded by the generator during ordinary gameplay.
 
+## Sharing achievements
+On victory, the localized achievement card can be shared through the device's native share sheet where supported. The game prepares a PNG before sharing; browsers that cannot share files may share the challenge and public link instead. Save image downloads the 1080 × 1080 PNG independently. Copy challenge copies the localized message and language-specific public URL; if clipboard access is unavailable, the text is offered for manual copying. Native sharing requires browser support and a secure context (HTTPS or localhost); receiving apps may omit parts of the payload. No social media SDK or account is required by the game.
+
 ## Cache revisions
 The generated block in `index.html` gives the stylesheet and every root-level runtime JavaScript module the same content-based cache revision using a browser import map. Both localization catalogues inherit that revision from `localization.js` and are revalidated on fetch. Images retain their normal browser caching. Use a modern browser with import-map and JavaScript module support.
 

@@ -200,6 +200,17 @@
     "loading": "Preparing your achievement card…",
     "error": "Could not create the achievement card. Refresh to try again.",
     "preview_aria": "{title}. Snow removal time: {minutes}. Cash remaining: {cash}.",
-    "message": "I became a Municipal Crime Lord in GrandSnowAuto Helsinki! ❄️\n🚗 {count} cars stolen\n⏱️ {minutes}\n💰 {cash} remaining\nCan you beat my score?\n{url}"
+    "message": "I became a Municipal Crime Lord in GrandSnowAuto Helsinki! ❄️\n🚗 {count} cars stolen\n⏱️ {minutes}\n💰 {cash} remaining\nCan you beat my score?\n{url}",
+    "share": "Share your achievement",
+    "save": "Save image",
+    "copy": "Copy challenge",
+    "shared": "Sharing completed.",
+    "share_failed": "Sharing failed. Try saving the image or copying the challenge.",
+    "saved": "Image download requested.",
+    "save_failed": "Could not download the image.",
+    "copied": "Challenge copied to clipboard.",
+    "copy_manual": "Copy the selected challenge manually.",
+    "manual_label": "Challenge text to copy",
+    "image_failed": "Image export failed. You can still share or copy the challenge."
   }
 }

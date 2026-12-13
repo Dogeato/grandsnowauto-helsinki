@@ -101,9 +101,11 @@ export async function showAchievementPreview(container,data){
     await renderAchievementCard(canvas,data);
     canvas.hidden=false;
     status.hidden=true;
+    return canvas;
   }catch{
     canvas.hidden=true;
     status.textContent=data.error;
     status.hidden=false;
+    return null;
   }
 }

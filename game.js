@@ -4,6 +4,7 @@ import {illustratedScene,snowFeedback} from './illustrated_scene.js';
 import {targets} from './game_data.js';
 import {equipmentShop,victoryPlough} from './equipment_shop.js';
 import {achievementData,showAchievementPreview} from './achievement_card.js';
+import {sharingControls,bindAchievementSharing} from './achievement_sharing.js';
 import {narrativeEncounter} from './narrative_encounters.js';
 import {initial,power,available,begin,clear,steal,buy,pause,records,migrateSave,remaining,hasProgress} from './engine.js';
 const KEY='gsa-helsinki-v1', BEST='gsa-helsinki-best-v1', BEST_CASH='gsa-helsinki-best-cash-v1';
@@ -37,7 +38,7 @@ function outcome(){
   return `<h2>${h('outcome.title')}</h2><h3>${h('common.reward',{amount:money(last.reward)})}</h3>${narrativeEncounter(last)}<p class="quote">${h('common.quote',{text:tr(`targets.${last.id}.comment`)})}</p><div class="actions"><button data-go="shop">${h('common.upgrade_equipment')}</button><button data-go="map">${h('common.return_to_map')}</button></div>`;
 }
 function win(){
-  return `<h2>${h('victory.title')}</h2>${victoryPlough()}<p>${h('victory.congratulations')}</p><div class="score">${h('common.minutes',{minutes:number(s.clicks)})}</div><b>${h('victory.time_label')}</b><p>${h('victory.best_time',{minutes:number(best??s.clicks)})}</p><div class="score">${escapeHtml(money(s.cash))}</div><b>${h('victory.cash_label')}</b><p>${h('victory.best_cash',{amount:money(bestCash??s.cash)})}</p><p>${h('common.cars_stolen',{count:number(targets.length)})}</p><div class="actions"><button data-replay>${h('common.play_again')}</button></div><p class="quote">${h('common.quote',{text:tr('victory.comment')})}</p><section class="achievement-preview" data-achievement-preview aria-label="${h('achievement.preview')}"><h3>${h('achievement.preview')}</h3><p role="status" data-achievement-status>${h('achievement.loading')}</p><canvas width="1080" height="1080" hidden role="img" aria-label="${h('achievement.preview_aria',{title:tr('victory.title'),minutes:tr('common.minutes',{minutes:number(s.clicks)}),cash:money(s.cash)})}"></canvas></section>`;
+  return `<h2>${h('victory.title')}</h2>${victoryPlough()}<p>${h('victory.congratulations')}</p><div class="score">${h('common.minutes',{minutes:number(s.clicks)})}</div><b>${h('victory.time_label')}</b><p>${h('victory.best_time',{minutes:number(best??s.clicks)})}</p><div class="score">${escapeHtml(money(s.cash))}</div><b>${h('victory.cash_label')}</b><p>${h('victory.best_cash',{amount:money(bestCash??s.cash)})}</p><p>${h('common.cars_stolen',{count:number(targets.length)})}</p><div class="actions"><button data-replay>${h('common.play_again')}</button></div><p class="quote">${h('common.quote',{text:tr('victory.comment')})}</p><section class="achievement-preview" data-achievement-preview aria-label="${h('achievement.preview')}"><h3>${h('achievement.preview')}</h3><p role="status" data-achievement-status>${h('achievement.loading')}</p><canvas width="1080" height="1080" hidden role="img" aria-label="${h('achievement.preview_aria',{title:tr('victory.title'),minutes:tr('common.minutes',{minutes:number(s.clicks)}),cash:money(s.cash)})}"></canvas>${sharingControls()}</section>`;
 }
 function renderChrome(){
   document.documentElement.lang=getLanguage();
@@ -65,7 +66,11 @@ function render(){
   $('screen').innerHTML=({map,theft,shop,outcome,win}[view]||map)();
   if(view==='win'){
     const preview=$('screen').querySelector('[data-achievement-preview]');
-    if(preview) void showAchievementPreview(preview,achievementData(s));
+    if(preview){
+      const data=achievementData(s);
+      const prepareSharing=bindAchievementSharing(preview,data);
+      void showAchievementPreview(preview,data).then(prepareSharing);
+    }
   }
   if(clearKind){const next=$('screen').querySelector('[data-clear="'+clearKind+'"]:not(:disabled)')||$('screen').querySelector('[data-clear]:not(:disabled)')||$('screen').querySelector('[data-steal]:not(:disabled)');next?.focus({preventScroll:true});}}
 let switchingLanguage=false;

@@ -200,6 +200,17 @@
     "loading": "Luodaan saavutuskorttia…",
     "error": "Saavutuskortin luominen epäonnistui. Päivitä sivu ja yritä uudelleen.",
     "preview_aria": "{title}. Lumitöihin käytetty aika: {minutes}. Rahaa jäljellä: {cash}.",
-    "message": "Minusta tuli kunnallinen rikospomo GrandSnowAuto Helsingissä! ❄️\n🚗 {count} autoa varastettu\n⏱️ {minutes}\n💰 Rahaa jäljellä {cash}\nPystytkö parempaan?\n{url}"
+    "message": "Minusta tuli kunnallinen rikospomo GrandSnowAuto Helsingissä! ❄️\n🚗 {count} autoa varastettu\n⏱️ {minutes}\n💰 Rahaa jäljellä {cash}\nPystytkö parempaan?\n{url}",
+    "share": "Jaa saavutuksesi",
+    "save": "Tallenna kuva",
+    "copy": "Kopioi haaste",
+    "shared": "Jakaminen valmis.",
+    "share_failed": "Jakaminen epäonnistui. Kokeile kuvan tallentamista tai haasteen kopioimista.",
+    "saved": "Kuvan lataus käynnistetty.",
+    "save_failed": "Kuvan lataaminen epäonnistui.",
+    "copied": "Haaste kopioitu leikepöydälle.",
+    "copy_manual": "Kopioi valittu haaste itse.",
+    "manual_label": "Kopioitava haasteteksti",
+    "image_failed": "Kuvan luominen epäonnistui. Voit silti jakaa tai kopioida haasteen."
   }
 }
