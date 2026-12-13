@@ -33,7 +33,7 @@ test('Finnish text, currency and URL are snapshotted before asynchronous renderi
   await setLanguage('fi');
   try{
     const data=achievementData(run());
-    assert.equal(data.title,'Kunnallinen rikospomo');
+    assert.equal(data.title,'Kunnallinen rikollispomo');
     assert.equal(data.cash.replace(/\s/g,' '),'2 550 €');
     assert.equal(data.url,GAME_URL+'?lang=fi');
     assert.ok(data.message.endsWith(data.url));

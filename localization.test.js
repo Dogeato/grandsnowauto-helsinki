@@ -149,7 +149,7 @@ test('localized game renders an existing run, keeps records and completes a thef
   const {elements:e}=b;
   assert.deepEqual(b.saved(),saved);
   assert.equal(b.doc.documentElement.lang,'en');
-  assert.equal(b.chrome[0].textContent,'37 CM OF TROUBLE · PROTOTYPE 1.0.0');
+  assert.equal(b.chrome[0].textContent,'37 CM OF TROUBLE · v1.0.0');
   assert.equal(b.chrome[1].textContent,'Organised crime. Disorganised snow removal.');
   assert.equal(b.logo.alt,'GrandSnowAuto Helsinki — 37 cm of Trouble');
   assert.equal(e.reset.textContent,'Restart run');
