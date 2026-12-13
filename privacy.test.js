@@ -4,7 +4,7 @@ import {createPrivacy,readPrivacyPreference,writePrivacyPreference,PRIVACY_KEY,P
 function memory(){const data=new Map();return {getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};}
 test('unknown, corrupted and old preferences default to no consent',()=>{
   const s=memory();assert.equal(readPrivacyPreference(s),null);
-  for(const value of ['bad','null','true','{}',JSON.stringify({version:0,analytics:true,decidedAt:'2026-12-13'}),JSON.stringify({version:POLICY_VERSION,analytics:'true',decidedAt:'2026-12-13'})]){
+  for(const value of ['bad','null','true','{}',JSON.stringify({version:0,analytics:true,decidedAt:'2026-12-13'}),JSON.stringify({version:1,analytics:true,decidedAt:'2026-12-13'}),JSON.stringify({version:POLICY_VERSION,analytics:'true',decidedAt:'2026-12-13'})]){
     s.setItem(PRIVACY_KEY,value);assert.equal(readPrivacyPreference(s),null);
   }
 });
@@ -55,4 +55,12 @@ test('persistence failure does not prevent withdrawal and is reported in the dia
   const h=harness(storage);h.p.refresh();h.trigger.click();h.click('reject');
   assert.deepEqual(h.calls,[true,false]);assert.equal(readPrivacyPreference(storage),null);
   assert.equal(h.dialog.open,true);assert.match(h.dialog.innerHTML,/role="status" >privacy.save_failed/);
+});
+
+test('controller and contact are available before consent and in the notice',()=>{
+  const h=harness();h.p.refresh();
+  assert.match(h.dialog.innerHTML,/privacy\.controller_details/);
+  assert.match(h.dialog.innerHTML,/mailto:asiakaspalvelu@dogeato\.fi/);
+  assert.equal((h.dialog.innerHTML.match(/privacy\.controller_details/g)||[]).length,2);
+  assert.deepEqual(h.calls,[false]);
 });

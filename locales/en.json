@@ -1,5 +1,7 @@
 {
   "privacy": {
+    "controller": "Data controller",
+    "controller_details": "Dogeato Oy (Business ID 2483707-5), Mäkipellontie 12 A, 00320 Helsinki, Finland.",
     "settings": "Privacy settings",
     "consent_tab": "Consent",
     "storage_tab": "Storage details",

@@ -1,5 +1,7 @@
 {
   "privacy": {
+    "controller": "Rekisterinpitäjä",
+    "controller_details": "Dogeato Oy (Y-tunnus 2483707-5), Mäkipellontie 12 A, 00320 Helsinki.",
     "settings": "Tietosuoja-asetukset",
     "consent_tab": "Suostumus",
     "storage_tab": "Tietoa tallennuksesta",

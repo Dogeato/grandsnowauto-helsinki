@@ -29,6 +29,12 @@ After changing runtime JavaScript, CSS or either localization catalogue, run `py
 GitHub Pages still controls the caching and propagation of `index.html`. Once the new HTML is served, it references new application URLs. Query revisions are not immutable historical snapshots. If an old HTML response persists just after deployment, allow deployment to finish and use a hard refresh for troubleshooting. No service worker, build pipeline or new runtime dependency is used.
 
 ## Gameplay analytics and privacy
+**Data controller**
+Dogeato Oy (Finnish Business ID: 2483707-5)  
+Mäkipellontie 12 A  
+00320 Helsinki, Finland  
+Privacy contact: [asiakaspalvelu@dogeato.fi](mailto:asiakaspalvelu@dogeato.fi)
+
 GrandSnowAuto Helsinki uses optional GoatCounter analytics only with explicit opt-in consent. A bilingual privacy dialog appears after initial language selection when no valid decision is saved. Necessary only and Accept all have equal prominence; analytics are off by default. Storage of saves, records, language and privacy preferences remains local and does not depend on analytics consent. The footer Privacy settings button allows changing or withdrawing consent at any time. The consent decision, policy version and local timestamp are stored separately under `gsa-helsinki-privacy-v1`. Increase the policy version if the purposes or scope change materially.
 
 The game does not load GoatCounter or send analytics requests before permission. Once allowed on the public deployment, it counts website visits, newly started playthroughs and successfully completed playthroughs. No retrospective events are transmitted; a run begun before consent may still generate a completion after consent. Refreshing or resuming a saved game does not generate extra gameplay events. Withdrawal clears pending events and stops subsequent analytics, but cannot recall requests already dispatched. Re-enabling analytics does not resend a visit already attempted in the same document. Consent changes in other tabs are respected. Local development and browser Do Not Track and Global Privacy Control signals exclude analytics regardless of consent. Failures never prevent gameplay.
