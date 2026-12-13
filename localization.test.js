@@ -197,6 +197,9 @@ test('localized victory and replay retain both personal records',async context=>
   assert.match(e.screen.innerHTML,/€2,550/);
   assert.match(e.screen.innerHTML,/Personal best: €2,600/);
   assert.doesNotMatch(e.screen.innerHTML,/seconds elapsed|Snow-removal clicks/);
+  const markup=e.screen.innerHTML;
+  assert.match(markup,/<p class="quote">[\s\S]*?<section class="achievement-preview"[\s\S]*?<\/section><div class="actions victory-replay"><button data-replay>/);
+  assert.equal((markup.match(/data-replay/g)||[]).length,1);
   assert.ok(b.saved().finished);
   assert.equal(b.best(),82);
   assert.equal(b.bestCash(),2600);
