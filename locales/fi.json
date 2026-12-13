@@ -219,7 +219,7 @@
     }
   },
   "victory": {
-    "title": "Kunnallinen rikospomo",
+    "title": "Kunnallinen rikollispomo",
     "congratulations": "Onneksi olkoon! Olet nyt pätevä hakemaan aloitustason tehtävää Helsingin kaupungilta.",
     "time_label": "Lumitöihin käytetty aika",
     "best_time": "Mitä vähemmän, sen parempi. Oma ennätys: {minutes} min.",
@@ -236,7 +236,7 @@
     "loading": "Luodaan saavutuskorttia…",
     "error": "Saavutuskortin luominen epäonnistui. Päivitä sivu ja yritä uudelleen.",
     "preview_aria": "{title}. Lumitöihin käytetty aika: {minutes}. Rahaa jäljellä: {cash}.",
-    "message": "Minusta tuli kunnallinen rikospomo GrandSnowAuto Helsingissä! ❄️\n🚗 {count} autoa varastettu\n⏱️ {minutes}\n💰 Rahaa jäljellä {cash}\nPystytkö parempaan?\n{url}",
+    "message": "Minusta tuli kunnallinen rikollispomo GrandSnowAuto Helsingissä! ❄️\n🚗 {count} autoa varastettu\n⏱️ {minutes}\n💰 Rahaa jäljellä {cash}\nPystytkö parempaan?\n{url}",
     "share": "Jaa saavutuksesi",
     "save": "Tallenna kuva",
     "copy": "Kopioi haaste",
