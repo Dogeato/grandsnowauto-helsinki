@@ -1,4 +1,4 @@
-# GrandSnowAuto Helsinki — 0.7.0
+# GrandSnowAuto Helsinki — 1.0.0
 
 An unofficial cartoon winter satire. Playable browser-game prototype. No dedicated game backend or build process. The game’s original cartoon illustrations were created specifically for GrandSnowAuto Helsinki using generative AI.
 

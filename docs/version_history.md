@@ -68,3 +68,17 @@
 - Versioned saved-game and personal record storage to ensure fair score comparisons under the revised balance, while preserving language preferences.
 - Updated automated tests, including exhaustive route optimization and strategic progression regression tests.
 - Regenerated the browser cache revision, incorporating the GoatCounter analytics module.
+
+1.0.0 – First public release
+
+- Released the complete bilingual GrandSnowAuto Helsinki browser game.
+- Integrated browser favicons, Apple touch icon and promotional artwork for social media link previews.
+- Added Open Graph and Twitter/X metadata for sharing game links.
+- Introduced explicit opt-in analytics consent with equally prominent acceptance and rejection options.
+- Added bilingual privacy settings and privacy declarations, identifying Dogeato Oy as the data controller.
+- Enabled persistent consent preferences, withdrawal of consent and cross-tab synchronization.
+- Improved victory screen usability by placing the achievement card and sharing controls before the replay button.
+- Refined Finnish localization and victory terminology.
+- Completed desktop and mobile acceptance testing.
+- Removed prototype branding.
+- Preserved existing gameplay mechanics, equipment balancing, saved progress, personal records and privacy preferences.
