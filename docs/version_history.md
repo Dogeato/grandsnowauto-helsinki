@@ -45,3 +45,12 @@
 - Preserved PNG achievement card export despite the migration of production artwork to WebP.
 - Verified gameplay, localization, sharing and optimized artwork on desktop and mobile.
 - Preserved existing gameplay mechanics, equipment balancing, saved progress and personal records.
+
+0.7.0 Analytics and gameplay balancing (work in progress)
+- Increased the Pasila snowbank size from 35 to 55 and the snow blower price from €400 to €500.
+- Introduced a strategic advantage for non-linear neighbourhood progression, improving replayability and competitive score sharing.
+- Conventional neighbourhood progression remains competitive at 91 minutes, while the theoretical minimum is 85 minutes.
+- Preserved the existing vehicle rewards, equipment effectiveness and independent time and cash scoring mechanics.
+- Versioned saved-game and personal record storage to ensure fair score comparisons under the revised balance, while preserving language preferences.
+- Updated automated tests, including exhaustive route optimization and strategic progression regression tests.
+- Regenerated the browser cache revision, incorporating the GoatCounter analytics module.

@@ -9,7 +9,7 @@ import {narrativeEncounter} from './narrative_encounters.js';
 import {initial,power,available,begin,clear,steal,buy,pause,records,migrateSave,remaining,hasProgress} from './engine.js';
 import {analytics} from './analytics.js';
 analytics.initialize();
-const KEY='gsa-helsinki-v1', BEST='gsa-helsinki-best-v1', BEST_CASH='gsa-helsinki-best-cash-v1';
+const KEY='gsa-helsinki-v2', BEST='gsa-helsinki-best-v2', BEST_CASH='gsa-helsinki-best-cash-v2';
 let s=initial(),best=null,bestCash=null;try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.completed)&&Array.isArray(saved.owned)&&Number.isFinite(saved.clicks))s=migrateSave(saved);best=JSON.parse(localStorage.getItem(BEST));bestCash=JSON.parse(localStorage.getItem(BEST_CASH));}catch{}
 let view=s.finished?'win':s.active?'theft':'map',last=null;
 const $=id=>document.getElementById(id);

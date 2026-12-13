@@ -101,9 +101,9 @@ function browser(context,saved,best=82,bestCash=3350){
     addEventListener(type,listener){this[type]=listener;}
   };
   const storage=new Map([
-    ['gsa-helsinki-v1',JSON.stringify(saved)],
-    ['gsa-helsinki-best-v1',JSON.stringify(best)],
-    ['gsa-helsinki-best-cash-v1',JSON.stringify(bestCash)]
+    ['gsa-helsinki-v2',JSON.stringify(saved)],
+    ['gsa-helsinki-best-v2',JSON.stringify(best)],
+    ['gsa-helsinki-best-cash-v2',JSON.stringify(bestCash)]
   ]);
   let confirmation;
   for(const [key,value] of Object.entries({document:doc,localStorage:{
@@ -115,12 +115,32 @@ function browser(context,saved,best=82,bestCash=3350){
   }
   return {elements,chrome,logo,doc,buttons,
     click:dataset=>doc.click({target:{closest:()=>({dataset,disabled:false,getBoundingClientRect:()=>({left:0,top:0,width:1,height:1})})},detail:0}),
-    saved:()=>JSON.parse(storage.get('gsa-helsinki-v1')),
-    best:()=>JSON.parse(storage.get('gsa-helsinki-best-v1')),
-    bestCash:()=>JSON.parse(storage.get('gsa-helsinki-best-cash-v1')),
+    saved:()=>JSON.parse(storage.get('gsa-helsinki-v2')),
+    best:()=>JSON.parse(storage.get('gsa-helsinki-best-v2')),
+    bestCash:()=>JSON.parse(storage.get('gsa-helsinki-best-cash-v2')),
     confirmation:()=>confirmation
   };
 }
+
+test('balance revision starts fresh without deleting previous saves or language preference',async context=>{
+  const b=browser(context,null,null,null);
+  context.after(()=>setLanguage('en'));
+  const legacy={...initial(),completed:targets.map(t=>t.id),clicks:82,cash:2550,finished:123};
+  localStorage.setItem('gsa-helsinki-v1',JSON.stringify(legacy));
+  localStorage.setItem('gsa-helsinki-best-v1','82');
+  localStorage.setItem('gsa-helsinki-best-cash-v1','3350');
+  localStorage.setItem(LANGUAGE_KEY,'fi');
+  await import('./game.js?balance-revision');
+  assert.equal(b.saved().clicks,0);
+  assert.deepEqual(b.saved().completed,[]);
+  assert.equal(b.saved().finished,null);
+  assert.equal(b.best(),null);
+  assert.equal(b.bestCash(),null);
+  assert.equal(b.doc.documentElement.lang,'fi');
+  assert.deepEqual(JSON.parse(localStorage.getItem('gsa-helsinki-v1')),legacy);
+  assert.equal(localStorage.getItem('gsa-helsinki-best-v1'),'82');
+  assert.equal(localStorage.getItem('gsa-helsinki-best-cash-v1'),'3350');
+});
 
 test('localized game renders an existing run, keeps records and completes a theft',async context=>{
   const saved=clear(begin(initial(),'kallio'),'roof');
