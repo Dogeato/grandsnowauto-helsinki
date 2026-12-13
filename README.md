@@ -1,6 +1,6 @@
 # GrandSnowAuto Helsinki — 0.6.0
 
-An unofficial cartoon winter satire. Playable browser-game prototype. No runtime dependencies or backend. The game’s original cartoon illustrations were created specifically for GrandSnowAuto Helsinki using generative AI.
+An unofficial cartoon winter satire. Playable browser-game prototype. No dedicated game backend or build process. The game’s original cartoon illustrations were created specifically for GrandSnowAuto Helsinki using generative AI.
 
 [Play the game](https://dogeato.github.io/grandsnowauto-helsinki/)
 
@@ -28,6 +28,9 @@ After changing runtime JavaScript, CSS or either localization catalogue, run `py
 
 GitHub Pages still controls the caching and propagation of `index.html`. Once the new HTML is served, it references new application URLs. Query revisions are not immutable historical snapshots. If an old HTML response persists just after deployment, allow deployment to finish and use a hard refresh for troubleshooting. No service worker, build pipeline or new runtime dependency is used.
 
+## Gameplay analytics and privacy
+GrandSnowAuto Helsinki uses GoatCounter for privacy-conscious aggregate gameplay analytics. The game records website visits, newly started playthroughs and successfully completed playthroughs. Refreshing or resuming an existing game does not generate additional gameplay events. No individual scores, cash balances, saved-game contents or persistent player identifiers are transmitted by the game. GoatCounter processes technical visitor information to produce aggregate statistics without requiring tracking cookies. Analytics are enabled only on the public deployment. Local development sessions are excluded, and browser Do Not Track and Global Privacy Control preferences are respected. Analytics failures do not interfere with gameplay. Aggregate statistics are currently private, and no public playthrough counter or online leaderboard is provided. For more information, see [GoatCounter's privacy policy](https://www.goatcounter.com/privacy).
+
 ## Tests
 With Node.js 18+: `npm test` (no install required). Tests cover game rules, completion without upgrades, optimal score under current data, saved progress, map and equipment rendering, illustrated scenes, narrative encounters, simulated livestream timing, localization and cache revision consistency.
 
@@ -35,7 +38,7 @@ With Node.js 18+: `npm test` (no install required). Tests cover game rules, comp
 Create a public GitHub repository, put these files at the root of main, then select Settings > Pages > Deploy from a branch > main > /(root). The resulting Pages URL is shown in Settings. No build step.
 
 ## Scope
-Five illustrated neighbourhood scenes, original logo, illustrated Helsinki strategic map, generic vehicle names, five illustrated narrative encounters, illustrated equipment shop and victory snowplough. The police chase is deferred beyond the MVP. All five targets are available from the beginning; tool purchases are optional to allow experimentation with scoring. No telemetry or online leaderboard.
+Five illustrated neighbourhood scenes, original logo, illustrated Helsinki strategic map, generic vehicle names, five illustrated narrative encounters, illustrated equipment shop and victory snowplough. The police chase is deferred beyond the MVP. All five targets are available from the beginning; tool purchases are optional to allow experimentation with scoring. Privacy-conscious aggregate gameplay analytics. No online leaderboard or public playthrough counter.
 
 ## Map attribution
 The strategic map is a stylised interpretation based on geographical information from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Geography is intentionally simplified for gameplay.

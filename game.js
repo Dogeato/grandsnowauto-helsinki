@@ -7,12 +7,14 @@ import {achievementData,showAchievementPreview} from './achievement_card.js';
 import {sharingControls,bindAchievementSharing} from './achievement_sharing.js';
 import {narrativeEncounter} from './narrative_encounters.js';
 import {initial,power,available,begin,clear,steal,buy,pause,records,migrateSave,remaining,hasProgress} from './engine.js';
+import {analytics} from './analytics.js';
+analytics.initialize();
 const KEY='gsa-helsinki-v1', BEST='gsa-helsinki-best-v1', BEST_CASH='gsa-helsinki-best-cash-v1';
 let s=initial(),best=null,bestCash=null;try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.completed)&&Array.isArray(saved.owned)&&Number.isFinite(saved.clicks))s=migrateSave(saved);best=JSON.parse(localStorage.getItem(BEST));bestCash=JSON.parse(localStorage.getItem(BEST_CASH));}catch{}
 let view=s.finished?'win':s.active?'theft':'map',last=null;
 const $=id=>document.getElementById(id);
 function persist(){const r=records(s,best,bestCash);best=r.bestClicks;bestCash=r.bestCash;try{localStorage.setItem(KEY,JSON.stringify(s));localStorage.setItem(BEST,JSON.stringify(best));localStorage.setItem(BEST_CASH,JSON.stringify(bestCash));}catch{}}
-function update(next){s=next;persist();render();}
+function update(next){const previous=s;s=next;persist();analytics.trackTransition(previous,next);render();}
 function go(v){view=v;if(s.active&&(v==='map'||v==='shop'))update(pause(s));else render();}
 function reset(){s=initial();last=null;view='map';update(s);}
 function start(id){const next=begin(s,id);if(next!==s){view='theft';update(next);}}
