@@ -1,6 +1,6 @@
 # GrandSnowAuto Helsinki — 0.5.0
 
-An unofficial cartoon winter satire. Playable browser-game prototype. No runtime dependencies or backend.
+An unofficial cartoon winter satire. Playable browser-game prototype. No runtime dependencies or backend. The game’s original cartoon illustrations were created specifically for GrandSnowAuto Helsinki using generative AI.
 
 [Play the game](https://dogeato.github.io/grandsnowauto-helsinki/)
 
@@ -15,8 +15,15 @@ Player-facing text lives in `locales/en.json` and `locales/fi.json`. Edit the JS
 
 `localization.js` loads the catalogue relative to its own module URL, interpolates named values, escapes text for HTML/SVG and formats currency and numbers. English is the fallback language. Initial selection uses a valid `?lang=fi` or `?lang=en` URL parameter, then the saved language preference, then the browser’s primary language (Finnish or English otherwise). Use FI/EN in the header to change language without restarting. The selection is stored separately from game progress. A language change restarts the short fictional livestream animation if it is visible. Game IDs, rewards, snow quantities, purchases and saves are language-independent.
 
+## Cache revisions
+The generated block in `index.html` gives the stylesheet and every root-level runtime JavaScript module the same content-based cache revision using a browser import map. Both localization catalogues inherit that revision from `localization.js` and are revalidated on fetch. Images retain their normal browser caching. Use a modern browser with import-map and JavaScript module support.
+
+After changing runtime JavaScript, CSS or either localization catalogue, run `python scripts/update_cache_revision.py` from the repository root before committing or deploying. The script discovers root-level JavaScript modules (excluding `*.test.js`), hashes their contents together with CSS and all `locales/*.json` files, and updates the generated block. Include the updated `index.html` in the same commit. Do not edit the generated block manually. `python scripts/update_cache_revision.py --check` reports a stale revision without writing files. Documentation-only changes leave the revision unchanged; the public game version and local storage keys are independent of this revision. Local translation edits can be previewed by refreshing the page without regenerating the manifest each time.
+
+GitHub Pages still controls the caching and propagation of `index.html`. Once the new HTML is served, it references new application URLs. Query revisions are not immutable historical snapshots. If an old HTML response persists just after deployment, allow deployment to finish and use a hard refresh for troubleshooting. No service worker, build pipeline or new runtime dependency is used.
+
 ## Tests
-With Node.js 18+: `npm test` (no install required). Tests cover game rules, completion without upgrades, optimal score under current data, saved progress, map and equipment rendering, illustrated scenes, narrative encounters, simulated livestream timing and localization.
+With Node.js 18+: `npm test` (no install required). Tests cover game rules, completion without upgrades, optimal score under current data, saved progress, map and equipment rendering, illustrated scenes, narrative encounters, simulated livestream timing, localization and cache revision consistency.
 
 ## Publish
 Create a public GitHub repository, put these files at the root of main, then select Settings > Pages > Deploy from a branch > main > /(root). The resulting Pages URL is shown in Settings. No build step.

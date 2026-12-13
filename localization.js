@@ -4,14 +4,24 @@ const languageLocales=Object.freeze({en:'en-GB',fi:'fi-FI'});
 export const supportedLanguages=Object.freeze(Object.keys(languageLocales));
 const fallbackLanguage='en';
 
+// Carry the application revision through to both catalogues. Relative paths
+// preserve GitHub Pages project URLs, and unversioned Node imports still work.
+export function catalogueUrl(code,moduleUrl=import.meta.url){
+  const module=new URL(moduleUrl);
+  const url=new URL(`./locales/${code}.json`,module);
+  const revision=module.searchParams.get('v');
+  if(revision) url.searchParams.set('v',revision);
+  return url;
+}
+
 async function loadCatalogue(code){
-  const url=new URL(`./locales/${code}.json`,import.meta.url);
+  const url=catalogueUrl(code);
   if(typeof process!=='undefined' && process.versions?.node){
     // Node's test runner cannot fetch file: URLs; this branch is test-only.
     const {readFile}=await import('node:fs/promises');
     return JSON.parse(await readFile(url,'utf8'));
   }
-  const response=await fetch(url);
+  const response=await fetch(url,{cache:'no-cache'});
   if(!response.ok) throw new Error(`Could not load locale ${code}: ${response.status}`);
   return response.json();
 }

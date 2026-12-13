@@ -30,3 +30,11 @@
 - Added Punavuori’s fictional animated livestream with viewer comments and reactions.
 - Added Eira’s luxury electric vehicle interior with a 3 km remaining-range dashboard.
 - Preserved rewards, equipment balancing, saved progress and personal records.
+
+0.6.0 – Scoring and social sharing (in development)
+- Established the public GitHub Pages deployment.
+- Replaced player-facing click counts with simulated snow-removal minutes, retaining scoring rules and saved records.
+- Increased snow-removal control label readability on mobile.
+- Added English and Finnish localization, language selection, persistent preference and language-specific game links.
+- Localized the narrative scenes, including the approval stamp and EV dashboard; refined Finnish translations and disclosed AI-generated graphics.
+- Added a generated content-based cache revision for JavaScript, CSS and localization catalogues while preserving normal graphical asset caching.
