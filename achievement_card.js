@@ -3,7 +3,7 @@ import {equipmentArt} from './equipment_shop.js';
 
 export const CARD_SIZE=1080;
 export const GAME_URL='https://dogeato.github.io/grandsnowauto-helsinki/';
-export const LOGO_ART='assets/logo/logo.png';
+export const LOGO_ART='assets/logo/logo.webp';
 
 // Snapshot the current run and language before asynchronous artwork loading.
 export function achievementData(state){

@@ -2,7 +2,7 @@ import {t,h,escapeHtml,formatMoney as money,formatNumber as number} from './loca
 import {equipment,targets} from './game_data.js';
 import {canBuy,power} from './engine.js';
 
-export const equipmentArt=id=>`assets/equipment/${id}.png`;
+export const equipmentArt=id=>`assets/equipment/${id}.webp`;
 
 export function equipmentShop(s){
   return `<h2>${h('shop.title')}</h2><p>${h('shop.instructions')}</p>

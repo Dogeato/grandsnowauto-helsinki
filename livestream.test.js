@@ -7,7 +7,7 @@ import {targets} from './game_data.js';
 test('Punavuori uses the committed illustration, fictional feed and revised comment',()=>{
   const t=targets.find(t=>t.id==='punavuori'),html=narrativeEncounter(t);
   assert.equal(t.reward,1500);assert.equal(tr(`targets.${t.id}.comment`),'I should start charging for this.');
-  assert.match(html,/Going Viral/);assert.match(html,/assets\/narrative\/punavuori\/punavuori_livestream\.png/);
+  assert.match(html,/Going Viral/);assert.match(html,/assets\/narrative\/punavuori\/punavuori_livestream\.webp/);
   for(const [,key] of comments)assert.ok(html.includes(tr(key)));
   assert.match(html,/Fictional livestream/);assert.match(html,/LIVE/);
   assert.match(html,/data-viewers><b>2,847<\/b> watching/);

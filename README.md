@@ -39,3 +39,8 @@ Five illustrated neighbourhood scenes, original logo, illustrated Helsinki strat
 
 ## Map attribution
 The strategic map is a stylised interpretation based on geographical information from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Geography is intentionally simplified for gameplay.
+
+## Optimized artwork (WP6.5B)
+Production artwork uses WebP quality 90, preserving original dimensions and alpha channels. Existing WebP backgrounds and map are unchanged. Achievement cards still export as PNG. Original PNGs are backed up under the Git-ignored `art_source/original_png/` directory.
+
+For the one-time migration, first run `python scripts/experiment_asset_webp.py` if q90 candidates do not already exist. Then run `python scripts/integrate_optimized_assets.py --dry-run` followed by `python scripts/integrate_optimized_assets.py`. The migration validates all candidates, preserves originals, updates application and test references, and regenerates the cache revision. Review and commit the resulting asset additions, PNG deletions and source changes together. Do not commit `art_source/`. A completed migration can be checked again with the dry run while the backups and candidates remain available. Pillow is required only for these local development tools.

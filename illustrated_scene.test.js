@@ -76,9 +76,9 @@ test('illustrated Punavuori uses its own artwork and shared snowbank throughout 
   const html=illustratedScene(punavuori,s);
   for(const path of Object.values(illustratedAssets.punavuori)) assert.ok(html.includes(path));
   assert.ok(html.includes('assets/backgrounds/punavuori.webp'));
-  assert.ok(html.includes('assets/cars/porsche.png'));
-  assert.ok(html.includes('assets/snow/porsche_snow.png'));
-  assert.ok(html.includes('assets/snow/snowbank.png'));
+  assert.ok(html.includes('assets/cars/porsche.webp'));
+  assert.ok(html.includes('assets/snow/porsche_snow.webp'));
+  assert.ok(html.includes('assets/snow/snowbank.webp'));
   assert.match(html,/data-clear="bank" disabled/);
   s=clear(s,'roof');
   assert.notEqual(illustratedScene(punavuori,s),html);
@@ -98,9 +98,9 @@ test('illustrated Eira uses its own artwork and shared snowbank throughout clear
   const html=illustratedScene(eira,s);
   for(const path of Object.values(illustratedAssets.eira)) assert.ok(html.includes(path));
   assert.ok(html.includes('assets/backgrounds/eira.webp'));
-  assert.ok(html.includes('assets/cars/luxury_ev.png'));
-  assert.ok(html.includes('assets/snow/luxury_ev_snow.png'));
-  assert.ok(html.includes('assets/snow/snowbank.png'));
+  assert.ok(html.includes('assets/cars/luxury_ev.webp'));
+  assert.ok(html.includes('assets/snow/luxury_ev_snow.webp'));
+  assert.ok(html.includes('assets/snow/snowbank.webp'));
   assert.match(html,/data-clear="bank" disabled/);
   s=clear(s,'roof');
   assert.notEqual(illustratedScene(eira,s),html);

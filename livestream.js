@@ -29,7 +29,7 @@ export function punavuoriLivestream(){
     <h3 id="punavuori-encounter-title">${h('narrative.punavuori.title')}</h3>
     <fictional-livestream class="livestream">
       <div class="live-header"><span class="live-avatar" aria-hidden="true">P</span><div><b>punavuori_local</b><small>${h('narrative.punavuori.location')}</small></div><span class="live-badge">${h('narrative.punavuori.live')}</span></div>
-      <div class="live-video"><img src="assets/narrative/punavuori/punavuori_livestream.png" alt="${h('narrative.punavuori.image_alt')}"><div class="live-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div></div>
+      <div class="live-video"><img src="assets/narrative/punavuori/punavuori_livestream.webp" alt="${h('narrative.punavuori.image_alt')}"><div class="live-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div></div>
       <div class="live-stats"><span data-viewers>${liveCount('narrative.punavuori.viewers',initial.viewers)}</span><span>♥ <span data-likes>${liveCount('narrative.punavuori.likes',initial.likes)}</span></span></div>
       <ul class="live-comments" aria-label="${h('narrative.punavuori.comments_aria')}">${comments.map(([name,key],i)=>`<li data-live-comment ${i>=2?'hidden':''}><span class="live-avatar" aria-hidden="true">${name[0].toUpperCase()}</span><div><b>${name}</b><span>${h(key)}</span></div></li>`).join('')}</ul>
       <small class="live-disclaimer">${h('narrative.punavuori.disclaimer')}</small>

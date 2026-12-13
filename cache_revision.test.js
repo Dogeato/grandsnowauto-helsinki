@@ -42,6 +42,6 @@ test('both locale catalogue URLs inherit the module revision and keep the deploy
 
 test('revision manifest does not invalidate graphical asset URLs or version unrelated files',()=>{
   assert.doesNotMatch(html,/assets\/[^"\s]+\?v=/);
-  assert.ok(html.includes('src="assets/logo/logo.png"'));
+  assert.ok(html.includes('src="assets/logo/logo.webp"'));
   assert.ok(Object.keys(imports).every(key=>!key.includes('.test.')&&!key.startsWith('./assets/')));
 });

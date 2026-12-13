@@ -17,7 +17,7 @@ const assetRoot = 'assets/narrative/kallio/';
 export function kallioCertificate(){
   const c = kallioCertificateCopy;
   return `<section class="certificate kallio-certificate" aria-labelledby="kallio-certificate-title">
-    <img class="certificate-crest" src="${assetRoot}coat_of_arms.png" alt="${h('narrative.kallio.crest_alt')}">
+    <img class="certificate-crest" src="${assetRoot}coat_of_arms.webp" alt="${h('narrative.kallio.crest_alt')}">
     <div class="certificate-authority">${escapeHtml(c.authority)}<br>${escapeHtml(c.department)}</div>
     <h3 id="kallio-certificate-title">${escapeHtml(c.title)}</h3>
     <p class="certificate-subtitle">${escapeHtml(c.subtitle)}</p>
@@ -46,7 +46,7 @@ export function kallioCertificate(){
 export function pasilaGetaway(){
   return `<section class="narrative-scene" aria-labelledby="pasila-encounter-title">
     <h3 id="pasila-encounter-title">${h('narrative.pasila.title')}</h3>
-    <img class="narrative-scene-image" src="assets/narrative/pasila/pasila_getaway_scene.png" alt="${h('narrative.pasila.image_alt')}">
+    <img class="narrative-scene-image" src="assets/narrative/pasila/pasila_getaway_scene.webp" alt="${h('narrative.pasila.image_alt')}">
     <p>${h('targets.pasila.event')}</p>
   </section>`;
 }
@@ -54,7 +54,7 @@ export function pasilaGetaway(){
 export function tooloApprehended(){
   return `<section class="narrative-scene" aria-labelledby="toolo-encounter-title">
     <h3 id="toolo-encounter-title">${h('narrative.toolo.title')}</h3>
-    <img class="narrative-scene-image" src="assets/narrative/toolo/toolo_apprehended_scene.png" alt="${h('narrative.toolo.image_alt')}">
+    <img class="narrative-scene-image" src="assets/narrative/toolo/toolo_apprehended_scene.webp" alt="${h('narrative.toolo.image_alt')}">
     <p class="narrative-dialogue">${h('common.quote',{text:t('targets.toolo.event')})}</p>
   </section>`;
 }
@@ -63,7 +63,7 @@ export function eiraRangeAnxiety(){
   return `<section class="narrative-scene" aria-labelledby="eira-encounter-title">
     <h3 id="eira-encounter-title">${h('narrative.eira.title')}</h3>
     <div class="eira-dashboard">
-      <img src="assets/narrative/eira/eira_range_anxiety.png" alt="${h('narrative.eira.image_alt')}">
+      <img src="assets/narrative/eira/eira_range_anxiety.webp" alt="${h('narrative.eira.image_alt')}">
       <svg class="eira-instruments" viewBox="0 0 730 180" role="img" aria-label="${h('narrative.eira.dashboard_aria')}">
         <g fill="#d6e8ef" font-size="25" font-weight="600">
           <text x="20" y="32">${h('narrative.eira.speed')}</text>

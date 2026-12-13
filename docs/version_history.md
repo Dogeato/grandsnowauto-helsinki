@@ -38,3 +38,6 @@
 - Added English and Finnish localization, language selection, persistent preference and language-specific game links.
 - Localized the narrative scenes, including the approval stamp and EV dashboard; refined Finnish translations and disclosed AI-generated graphics.
 - Added a generated content-based cache revision for JavaScript, CSS and localization catalogues while preserving normal graphical asset caching.
+
+WP6.5B – Asset optimisation
+- Optimized production artwork using quality-90 WebP, retaining dimensions and transparency; preserved PNG achievement export.

@@ -2,11 +2,11 @@ import {h} from './localization.js';
 
 // All sprite layers share one 3:2 canvas; background uses a 16:9 canvas.
 export const illustratedAssets = {
-  kallio: {background:'assets/backgrounds/kallio.webp', car:'assets/cars/toyota.png', roof:'assets/snow/toyota_snow.png', bank:'assets/snow/snowbank.png'},
-  pasila: {background:'assets/backgrounds/pasila.webp', car:'assets/cars/skoda.png', roof:'assets/snow/skoda_snow.png', bank:'assets/snow/snowbank.png'},
-  toolo: {background:'assets/backgrounds/toolo.webp', car:'assets/cars/volvo.png', roof:'assets/snow/volvo_snow.png', bank:'assets/snow/snowbank.png'},
-  punavuori: {background:'assets/backgrounds/punavuori.webp', car:'assets/cars/porsche.png', roof:'assets/snow/porsche_snow.png', bank:'assets/snow/snowbank.png'},
-  eira: {background:'assets/backgrounds/eira.webp', car:'assets/cars/luxury_ev.png', roof:'assets/snow/luxury_ev_snow.png', bank:'assets/snow/snowbank.png'}
+  kallio: {background:'assets/backgrounds/kallio.webp', car:'assets/cars/toyota.webp', roof:'assets/snow/toyota_snow.webp', bank:'assets/snow/snowbank.webp'},
+  pasila: {background:'assets/backgrounds/pasila.webp', car:'assets/cars/skoda.webp', roof:'assets/snow/skoda_snow.webp', bank:'assets/snow/snowbank.webp'},
+  toolo: {background:'assets/backgrounds/toolo.webp', car:'assets/cars/volvo.webp', roof:'assets/snow/volvo_snow.webp', bank:'assets/snow/snowbank.webp'},
+  punavuori: {background:'assets/backgrounds/punavuori.webp', car:'assets/cars/porsche.webp', roof:'assets/snow/porsche_snow.webp', bank:'assets/snow/snowbank.webp'},
+  eira: {background:'assets/backgrounds/eira.webp', car:'assets/cars/luxury_ev.webp', roof:'assets/snow/luxury_ev_snow.webp', bank:'assets/snow/snowbank.webp'}
 };
 
 // Reveal the roof from top to bottom, with an uneven snow edge.
