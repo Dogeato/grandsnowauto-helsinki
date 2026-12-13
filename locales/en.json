@@ -2,10 +2,12 @@
   "header": {
     "eyebrow": "37 CM OF TROUBLE · PROTOTYPE {version}",
     "logo_alt": "GrandSnowAuto Helsinki — 37 cm of Trouble",
-    "tagline": "Organised crime. Disorganised snow removal."
+    "tagline": "Organised crime. Disorganised snow removal.",
+    "language": "Language",
+    "language_error": "Could not load the selected language."
   },
   "footer": {
-    "disclaimer": "Unofficial winter satire · Original cartoon graphics",
+    "disclaimer": "Unofficial winter satire · Original AI-generated graphics",
     "restart": "Restart run",
     "restart_confirm": "Restart this run? Your personal records will be kept."
   },
@@ -137,7 +139,9 @@
       "signatory": "Acting Head of Winter Maintenance",
       "disclaimer": "Fictional commendation · GrandSnowAuto Helsinki · Not an official municipal document",
       "crest_alt": "Fictional snowplough coat of arms",
-      "stamp_alt": "Helsinki approved"
+      "stamp_alt": "Helsinki approved",
+      "stamp_city": "HELSINKI",
+      "stamp_approval": "APPROVED"
     },
     "pasila": {
       "title": "The Perfect Getaway",

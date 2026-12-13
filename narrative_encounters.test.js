@@ -3,10 +3,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {kallioCertificate,narrativeEncounter,kallioCertificateCopy} from './narrative_encounters.js';
 
-test('Kallio certificate uses both assets and readable document text',()=>{
+test('Kallio certificate uses the crest, localized SVG stamp and readable document text',()=>{
   const html=kallioCertificate();
   assert.match(html,/assets\/narrative\/kallio\/coat_of_arms\.png/);
-  assert.match(html,/assets\/narrative\/kallio\/approval_stamp\.png/);
+  assert.match(html,/<svg class="certificate-stamp"/);
+  assert.match(html,/>APPROVED<\/text>/);
   for(const copy of Object.values(kallioCertificateCopy)) assert.ok(html.includes(copy));
   assert.match(html,/aria-labelledby="kallio-certificate-title"/);
   assert.match(html,/id="kallio-certificate-title"/);

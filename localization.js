@@ -1,6 +1,6 @@
 // Runtime localization. Browser loading uses a relative URL, so GitHub Pages
 // project paths and local Python servers work without a build step.
-const languageLocales=Object.freeze({en:'en-GB'});
+const languageLocales=Object.freeze({en:'en-GB',fi:'fi-FI'});
 export const supportedLanguages=Object.freeze(Object.keys(languageLocales));
 const fallbackLanguage='en';
 
@@ -50,7 +50,7 @@ function updateFormatters(){
 updateFormatters();
 
 export const getLanguage=()=>language;
-// WP6.3A enables English only. WP6.3B will register Finnish and persist selection.
+// Language selection is separate from the gameplay save.
 // Unsupported or unavailable languages leave the current locale intact.
 export async function setLanguage(code){
   if(!supportedLanguages.includes(code)) return false;
@@ -74,3 +74,33 @@ export const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>entities[c
 // Use h() inside HTML/SVG templates and t() for textContent, alt properties,
 // browser dialogs and other plain-text contexts. Escape after interpolation.
 export const h=(key,values)=>escapeHtml(t(key,values));
+
+export const LANGUAGE_KEY='gsa-helsinki-language';
+export function preferredLanguage({search='',stored=null,languages=[]}={}){
+  const requested=new URLSearchParams(search).get('lang');
+  if(supportedLanguages.includes(requested)) return requested;
+  if(supportedLanguages.includes(stored)) return stored;
+  const first=languages.find(code=>typeof code==='string' && code.trim());
+  return first?.toLowerCase().split('-')[0]==='fi'?'fi':'en';
+}
+export async function initializeLanguage(){
+  let stored=null;
+  try{stored=globalThis.localStorage?.getItem(LANGUAGE_KEY);}catch{}
+  const languages=globalThis.navigator?.languages??[globalThis.navigator?.language];
+  const code=preferredLanguage({search:globalThis.location?.search??'',stored,languages});
+  if(!await setLanguage(code)) await setLanguage('en');
+  return getLanguage();
+}
+export async function selectLanguage(code){
+  if(!await setLanguage(code)) return false;
+  try{globalThis.localStorage?.setItem(LANGUAGE_KEY,code);}catch{}
+  // Update an explicit language URL so refreshing does not undo the selection.
+  try{
+    const url=new URL(globalThis.location.href);
+    if(url.searchParams.has('lang')){
+      url.searchParams.set('lang',code);
+      globalThis.history.replaceState(globalThis.history.state,'',url);
+    }
+  }catch{}
+  return true;
+}

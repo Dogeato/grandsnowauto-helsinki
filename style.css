@@ -95,3 +95,10 @@
 .narrative-scene .eira-mobile-range{display:none}
 @media(max-width:600px){.narrative-scene .eira-mobile-range{display:block;color:#9e332d;font-weight:700;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.eira-low-battery{animation:none}}
+
+/* WP6.3B: persistent bilingual header controls. */
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.language-switch{display:flex;gap:4px;margin-left:auto}
+.language-switch button{font-size:13px;min-width:44px;min-height:44px;padding:8px;background:#fff;color:#245d79;border:1px solid #245d79}
+.language-switch button[aria-pressed="true"]{background:#245d79;color:#fff}
+#language-error{font-size:13px;color:#9e332d}

@@ -1,0 +1,195 @@
+{
+  "header": {
+    "eyebrow": "37 CM OF TROUBLE · PROTOTYYPPI {version}",
+    "logo_alt": "GrandSnowAuto Helsinki — 37 cm of Trouble",
+    "tagline": "Järjestäytynyt rikollisuus · Järjestäytymätön lumenpoisto.",
+    "language": "Kieli",
+    "language_error": "Valitun kielen lataaminen epäonnistui."
+  },
+  "footer": {
+    "disclaimer": "Epävirallinen talvisatiiri · Alkuperäinen tekoälygrafiikka.",
+    "restart": "Aloita alusta",
+    "restart_confirm": "Aloitetaanko peli alusta? Ennätyksesi pysyvät tallella."
+  },
+  "common": {
+    "map": "Kartta",
+    "shop": "Kauppa",
+    "return_to_map": "Palaa kartalle",
+    "upgrade_equipment": "Osta paremmat välineet",
+    "play_again": "Pelaa uudelleen",
+    "completed": "Valmis",
+    "locked": "Lukittu",
+    "resume": "Jatka",
+    "available": "Valittavissa",
+    "quote": "”{text}”",
+    "minutes": "{minutes} min",
+    "reward": "+{amount}",
+    "power": "Harjausteho: {roof} · Lapiointiteho: {bank}",
+    "cars_stolen": "Varastettu {count} autoa"
+  },
+  "stats": {
+    "cash": "Rahat: {amount}",
+    "time_spent": "Käytetty aika: {minutes} min",
+    "cars": "Autot: {count}/{total}",
+    "best_time": "Paras aika: {minutes} min",
+    "best_cash": "Eniten rahaa: {amount}"
+  },
+  "map": {
+    "title": "Valitse seuraava kohteesi",
+    "instructions": "Valitse mikä tahansa kaupunginosa. Hanki parempia välineitä keikkojen välissä säästääksesi aikaa. Jokainen lumenpoistotoimi vie yhden peliminuutin. Edistyminen tallentuu autokohtaisesti.",
+    "estimated_time": "Arvio: {minutes} min",
+    "estimated_remaining": "Jäljellä arviolta {minutes} min · Työ tallennettu",
+    "target_details": "{car} · {reward} · {status}",
+    "done": "Valmis",
+    "go": "Valitse",
+    "all_complete": "Kaikki kohteet hoidettu! Osta kaupungin lumiaura päättääksesi pelin.",
+    "open_shop": "Avaa kauppa",
+    "map_alt": "Tyylitelty kartta talvisen Helsingin keskustasta",
+    "marker_label": "{neighbourhood}: {status}",
+    "attribution": "Kartan lähde:",
+    "attribution_link": "© OpenStreetMapin tekijät"
+  },
+  "theft": {
+    "title": "{neighbourhood}: {car}",
+    "clear_car_first": "Puhdista ensin auto lumesta.",
+    "dig_next": "Kaiva nyt auto esiin lumikinoksesta.",
+    "car_ready": "Auto on lähtövalmis!",
+    "snow_on_car": "Lunta auton päällä",
+    "snowbank": "Lumikinos",
+    "brush_label": "Harjaa lunta",
+    "brush_aria": "Harjaa lumi auton päältä",
+    "dig_label": "Kaiva lunta",
+    "dig_aria": "Kaiva auto esiin lumikinoksesta",
+    "steal": "Varasta auto · {reward}",
+    "visit_shop": "Käy varustekaupassa",
+    "progress_saved": "Lumitöiden edistyminen tallennetaan, kun poistut."
+  },
+  "shop": {
+    "title": "Varustekauppa",
+    "instructions": "Paras omistamasi väline valitaan automaattisesti. Käytä rahaa säästääksesi aikaa tai säästä rahaa maksimoidaksesi tuoton.",
+    "available_cash": "Käytettävissä: {amount}",
+    "current_power": "Nykyinen harjausteho: ×{roof} · Lapiointiteho: ×{bank}",
+    "tool_power": "Harjausteho: ×{roof} · Lapiointiteho: ×{bank}",
+    "plough_requirement": "Voitto-ostos – varasta ensin kaikki viisi autoa",
+    "purchased": "Ostettu",
+    "progress": "{count}/{total} autoa varastettu",
+    "need_more": "Puuttuu {amount}",
+    "available": "Ostettavissa",
+    "unavailable": "Ei saatavilla",
+    "owned": "✓ Ostettu",
+    "owned_aria": "{name}: ostettu",
+    "buy_aria": "Osta: {name}, {price}",
+    "back_to_map": "Palaa kartalle"
+  },
+  "targets": {
+    "kallio": {
+      "car": "Ruosteinen pikkuauto",
+      "comment": "Ilmeisesti olen nyt julkisten palvelujen yrittäjä.",
+      "event": "Kaupunki muistaa sinua: kiitos, että poistit silmätikun lumiauran reitiltä."
+    },
+    "pasila": {
+      "car": "Perheauto",
+      "comment": "Miten täältä oikein pääsee pois?",
+      "event": "Pasilasta poistuminen osoittautuu auton varastamista vaikeammaksi."
+    },
+    "toolo": {
+      "car": "Edustusfarmari",
+      "comment": "Ne pääsevät kyllä helpolla Vice Cityssä.",
+      "event": "Nuori mies! Ette voi jättää tuota lumikasaa keskelle jalkakäytävää. Siirtäkää se välittömästi!"
+    },
+    "punavuori": {
+      "car": "Luksusmaasturi",
+      "comment": "Tästä pitäisi alkaa laskuttaa.",
+      "event": "Pääset suoraan lähetykseen."
+    },
+    "eira": {
+      "car": "Ylellinen sähköauto",
+      "comment": "Melkein valmis Suomen talveen.",
+      "event": "Arvioitua toimintamatkaa jäljellä: 3 km."
+    }
+  },
+  "equipment": {
+    "brush": {
+      "name": "Lumiharja"
+    },
+    "shovel": {
+      "name": "Lumilapio"
+    },
+    "probrush": {
+      "name": "Ammattilaistason lumiharja"
+    },
+    "blower": {
+      "name": "Lumilinko"
+    },
+    "plough": {
+      "name": "Kaupungin lumiaura"
+    }
+  },
+  "outcome": {
+    "title": "Autovarkaus onnistui!"
+  },
+  "narrative": {
+    "kallio": {
+      "authority": "HELSINGIN KAUPUNKI",
+      "department": "TALVIKUNNOSSAPITO",
+      "title": "Kunniakirja",
+      "subtitle": "Ansiokkaasta toiminnasta kaupungin talvikunnossapidon hyväksi",
+      "body": "Helsingin kaupunki kiittää Teitä oma-aloitteisesta toiminnasta Kallion talvikunnossapitoa haitanneen epäesteettisen ajoneuvon poistamiseksi.",
+      "closing": "Osoittamanne oma-aloitteisuus on pantu tyytyväisyydellä merkille.",
+      "signatory": "Vastaava talvikunnossapitopäällikkö",
+      "disclaimer": "Kuvitteellinen kunniakirja · GrandSnowAuto Helsinki · Ei virallinen asiakirja",
+      "crest_alt": "Kuvitteellinen lumiauravaakuna",
+      "stamp_alt": "Helsinki hyväksytty",
+      "stamp_city": "HELSINKI",
+      "stamp_approval": "HYVÄKSYTTY"
+    },
+    "pasila": {
+      "title": "Täydellinen pako",
+      "image_alt": "Kaksi kaistaa seisovaa poispäin suuntautuvaa liikennettä lumisessa Pasilassa. Vastakkaiset kaistat ovat tyhjiä ja jalankulkijat kulkevat sillalla."
+    },
+    "toolo": {
+      "title": "Kiinni rysän päältä",
+      "image_alt": "Iäkäs asukas toruu nuorta miestä jalkakäytävän tukkivan lumikasan vieressä Töölössä."
+    },
+    "eira": {
+      "title": "Toimintamatka-ahdistus",
+      "image_alt": "Ylellisen sähköauton sisältä näkyy luminen katu Eirassa.",
+      "dashboard_aria": "Pysäköity, nopeus nolla kilometriä tunnissa, pakkasta 18 astetta. Akun varaus kriittisen alhainen: toimintamatkaa jäljellä 3 km.",
+      "speed": "P · 0 km/h",
+      "temperature": "−18 °C",
+      "range": "3 km",
+      "range_label": "Matkaa jäljellä",
+      "battery_line_1": "AKUN VARAUS",
+      "battery_line_2": "KRIITTISEN",
+      "battery_line_3": "ALHAINEN",
+      "mobile_summary": "Toimintamatkaa 3 km · Akun varaus kriittisen alhainen · −18 °C"
+    },
+    "punavuori": {
+      "comments": {
+        "punavuorimamma": "Voitko varastaa seuraavaks mun auton?",
+        "helsinki_hipster": "Vihdoin joku tekee jotain tälle lumelle.",
+        "winter_survivor": "Ottaako tää vastaan tilauksia?",
+        "kaivopuisto_kalle": "Paljonko maksaa pelkät lumityöt?",
+        "urban_anni": "Tägätkää Helsingin kaupunki."
+      },
+      "title": "Somehitti",
+      "location": "Helsinki, Suomi",
+      "live": "LIVE",
+      "image_alt": "Sivullinen kuvaa varasta juuri lumesta puhdistetun luksusmaasturin vieressä lumisessa Punavuoressa.",
+      "comments_aria": "Katsojien kommentit",
+      "disclaimer": "Kuvitteellinen suora lähetys",
+      "viewers": "{count} katsojaa",
+      "likes": "{count} tykkäystä"
+    }
+  },
+  "victory": {
+    "title": "Kunnallinen rikospomo",
+    "congratulations": "Onneksi olkoon! Olet nyt pätevä hakemaan aloitustason tehtävää Helsingin kaupungilta.",
+    "time_label": "Lumitöihin käytetty aika",
+    "best_time": "Mitä vähemmän, sen parempi. Oma ennätys: {minutes} min.",
+    "cash_label": "Rahaa jäljellä",
+    "best_cash": "Mitä enemmän, sen parempi. Oma ennätys: {amount}.",
+    "comment": "Ne pääsevät kyllä helpolla Vice Cityssä.",
+    "plough_alt": "Uusi keltainen kaupungin lumiaurasi"
+  }
+}

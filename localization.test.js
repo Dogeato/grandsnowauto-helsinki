@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {t as tr,h,escapeHtml,createTranslator,getLanguage,setLanguage,supportedLanguages,formatNumber,formatMoney} from './localization.js';
+import {t as tr,h,escapeHtml,createTranslator,getLanguage,setLanguage,supportedLanguages,formatNumber,formatMoney,preferredLanguage,selectLanguage,LANGUAGE_KEY} from './localization.js';
 import {initial,begin,clear} from './engine.js';
 import {targets,equipment} from './game_data.js';
 
@@ -63,10 +63,13 @@ test('HTML and SVG text is escaped after interpolation',()=>{
   assert.equal(h('common.quote',{text}),'“&quot;&lt;&amp;&gt;&#39;”');
 });
 
-test('English is the only enabled language and retains existing number formatting',async()=>{
-  assert.deepEqual(supportedLanguages,['en']);
+test('English and Finnish formatting and language validation',async()=>{
+  assert.deepEqual(supportedLanguages,['en','fi']);
   assert.equal(getLanguage(),'en');
-  assert.equal(await setLanguage('fi'),false);
+  assert.equal(await setLanguage('fi'),true);
+  assert.equal(getLanguage(),'fi');
+  assert.equal(formatNumber(2847).replace(/\s/g,' '),'2 847');
+  assert.equal(formatMoney(2500).replace(/\s/g,' '),'2 500 €');
   assert.equal(await setLanguage('../en'),false);
   assert.equal(await setLanguage('en'),true);
   assert.equal(getLanguage(),'en');
@@ -82,6 +85,9 @@ function browser(context,saved,best=82,bestCash=3350){
     textContent:'',innerHTML:'',querySelector:()=>null,
     addEventListener(type,listener){this[type]=listener;}
   }]));
+  const buttons=['fi','en'].map(language=>({dataset:{language},setAttribute(key,value){this[key]=value;}}));
+  elements['language-switch']={querySelectorAll:()=>buttons,setAttribute(key,value){this[key]=value;}};
+  elements['language-error']={hidden:true,textContent:''};
   const chrome=[
     {dataset:{i18n:'header.eyebrow',version:'0.5.0'}},
     {dataset:{i18n:'header.tagline'}},
@@ -107,7 +113,7 @@ function browser(context,saved,best=82,bestCash=3350){
     Object.defineProperty(globalThis,key,{value,writable:true,configurable:true});
     context.after(()=>{if(previous)Object.defineProperty(globalThis,key,previous);else delete globalThis[key];});
   }
-  return {elements,chrome,logo,doc,
+  return {elements,chrome,logo,doc,buttons,
     click:dataset=>doc.click({target:{closest:()=>({dataset,disabled:false,getBoundingClientRect:()=>({left:0,top:0,width:1,height:1})})},detail:0}),
     saved:()=>JSON.parse(storage.get('gsa-helsinki-v1')),
     best:()=>JSON.parse(storage.get('gsa-helsinki-best-v1')),
@@ -179,4 +185,88 @@ test('localized victory and replay retain both personal records',async context=>
   assert.equal(b.best(),82);
   assert.equal(b.bestCash(),2600);
   assert.match(e.screen.innerHTML,/Choose your next target/);
+});
+
+test('Finnish catalogue has exactly the English keys and placeholders',async()=>{
+  const fi=JSON.parse(await readFile(new URL('./locales/fi.json',import.meta.url),'utf8'));
+  const enEntries=Object.fromEntries(flatten(catalogue)), fiEntries=Object.fromEntries(flatten(fi));
+  assert.deepEqual(Object.keys(fiEntries).sort(),Object.keys(enEntries).sort());
+  const placeholders=s=>[...s.matchAll(/\{([A-Za-z][A-Za-z0-9_]*)\}/g)].map(m=>m[1]).sort();
+  for(const [key,value] of Object.entries(fiEntries)){
+    assert.ok(value.trim(),key);
+    assert.deepEqual(placeholders(value),placeholders(enEntries[key]),key);
+  }
+});
+test('initial language precedence is URL, saved preference, primary browser language, English',()=>{
+  assert.equal(preferredLanguage({search:'?lang=en',stored:'fi',languages:['fi-FI']}),'en');
+  assert.equal(preferredLanguage({search:'?lang=fi',stored:'en'}),'fi');
+  assert.equal(preferredLanguage({search:'?lang=invalid',stored:'fi'}),'fi');
+  assert.equal(preferredLanguage({stored:'invalid',languages:['fi-FI','en']}),'fi');
+  assert.equal(preferredLanguage({languages:['sv-SE','fi-FI']}),'en');
+  assert.equal(preferredLanguage(),'en');
+});
+test('language switching during an active theft preserves state, records and current screen',async context=>{
+  const saved=clear(begin(initial(),'kallio'),'roof');
+  const b=browser(context,saved);
+  await import('./game.js?bilingual-theft');
+  context.after(()=>setLanguage('en'));
+  await b.click({language:'fi'});
+  assert.equal(b.doc.documentElement.lang,'fi');
+  assert.equal(b.buttons[0]['aria-pressed'],'true');
+  assert.equal(b.buttons[1]['aria-pressed'],'false');
+  assert.equal(b.elements['language-switch']['aria-label'],'Kieli');
+  assert.match(b.elements.screen.innerHTML,/Kallio: Ruosteinen pikkuauto/);
+  assert.match(b.elements.screen.innerHTML,/Harjaa lunta/);
+  assert.match(b.elements.stats.textContent,/Käytetty aika: 1 min/);
+  assert.equal(localStorage.getItem(LANGUAGE_KEY),'fi');
+  assert.deepEqual(b.saved(),saved);
+  assert.equal(b.best(),82);
+  assert.equal(b.bestCash(),3350);
+  b.elements.reset.click();
+  assert.match(b.confirmation(),/Aloitetaanko peli alusta/);
+  await b.click({language:'en'});
+  assert.match(b.elements.screen.innerHTML,/Brush snow/);
+  assert.deepEqual(b.saved(),saved);
+  assert.equal(localStorage.getItem(LANGUAGE_KEY),'en');
+});
+test('Finnish renders all narrative encounters and shop with localized warning and stamp',async context=>{
+  const {narrativeEncounter}=await import('./narrative_encounters.js');
+  const {equipmentShop}=await import('./equipment_shop.js');
+  context.after(()=>setLanguage('en'));
+  await setLanguage('fi');
+  for(const target of targets)assert.ok(narrativeEncounter(target).includes(h(`narrative.${target.id}.title`)));
+  assert.match(narrativeEncounter({id:'kallio'}),/>HYVÄKSYTTY<\/text>/);
+  assert.match(narrativeEncounter({id:'toolo'}),/Siirtäkää se välittömästi/);
+  assert.match(narrativeEncounter({id:'punavuori'}),/katsojaa/);
+  assert.match(narrativeEncounter({id:'eira'}),/AKUN VARAUS/);
+  assert.match(equipmentShop(initial()),/Ammattilaistason lumiharja/);
+});
+test('explicit URL overrides saved language and is updated on selection',async context=>{
+  const b=browser(context,initial());
+  context.after(()=>setLanguage('en'));
+  localStorage.setItem(LANGUAGE_KEY,'fi');
+  let replaced;
+  for(const [key,value] of Object.entries({location:{search:'?lang=en&other=1',href:'https://example.test/game/?lang=en&other=1#test'},history:{state:null,replaceState:(_,__,url)=>{replaced=String(url);}}})){
+    const previous=Object.getOwnPropertyDescriptor(globalThis,key);
+    Object.defineProperty(globalThis,key,{value,configurable:true});
+    context.after(()=>{if(previous)Object.defineProperty(globalThis,key,previous);else delete globalThis[key];});
+  }
+  await import('./game.js?bilingual-url');
+  assert.equal(b.doc.documentElement.lang,'en');
+  await b.click({language:'fi'});
+  assert.equal(replaced,'https://example.test/game/?lang=fi&other=1#test');
+  assert.equal(localStorage.getItem(LANGUAGE_KEY),'fi');
+  assert.equal(await selectLanguage('invalid'),false);
+  assert.equal(localStorage.getItem(LANGUAGE_KEY),'fi');
+});
+
+
+test('saved Finnish preference is restored at startup',async context=>{
+  const b=browser(context,initial());
+  context.after(()=>setLanguage('en'));
+  localStorage.setItem(LANGUAGE_KEY,'fi');
+  await import('./game.js?bilingual-preference');
+  assert.equal(b.doc.documentElement.lang,'fi');
+  assert.match(b.elements.screen.innerHTML,/Valitse seuraava kohteesi/);
+  assert.equal(b.buttons[0]['aria-pressed'],'true');
 });

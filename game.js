@@ -1,4 +1,4 @@
-import {t as tr,h,escapeHtml,formatMoney as money,formatNumber as number,getLanguage} from './localization.js';
+import {t as tr,h,escapeHtml,formatMoney as money,formatNumber as number,getLanguage,initializeLanguage,selectLanguage} from './localization.js';
 import {strategicMap} from './strategic_map.js';
 import {illustratedScene,snowFeedback} from './illustrated_scene.js';
 import {targets} from './game_data.js';
@@ -40,6 +40,13 @@ function win(){
 }
 function renderChrome(){
   document.documentElement.lang=getLanguage();
+  const selector=$('language-switch');
+  if(selector){
+    selector.setAttribute('aria-label',tr('header.language'));
+    for(const button of selector.querySelectorAll('[data-language]')){
+      button.setAttribute('aria-pressed',String(button.dataset.language===getLanguage()));
+    }
+  }
   for(const element of document.querySelectorAll('[data-i18n]')){
     element.textContent=tr(element.dataset.i18n,{version:element.dataset.version});
   }
@@ -56,4 +63,20 @@ function render(){
   $('nav').innerHTML=s.active||s.finished?'':`<button data-go="map">${h('common.map')}</button><button data-go="shop">${h('common.shop')}</button>`;
   $('screen').innerHTML=({map,theft,shop,outcome,win}[view]||map)();
   if(clearKind){const next=$('screen').querySelector('[data-clear="'+clearKind+'"]:not(:disabled)')||$('screen').querySelector('[data-clear]:not(:disabled)')||$('screen').querySelector('[data-steal]:not(:disabled)');next?.focus({preventScroll:true});}}
-$('reset').addEventListener('click',()=>{if(confirm(tr('footer.restart_confirm')))reset();});document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.start)start(d.start);else if(d.clear){const next=clear(s,d.clear);if(next!==s){const bounds=b.getBoundingClientRect();const x=e.detail?e.clientX:bounds.left+bounds.width/2;const y=e.detail?e.clientY:bounds.top+bounds.height/2;update(next);snowFeedback($('screen').querySelector('.scene'),x,y);}}else if('steal'in d)finish();else if(d.buy)purchase(d.buy);else if(d.go)go(d.go);else if('replay'in d)reset();});renderChrome();persist();render();
+let switchingLanguage=false;
+async function changeLanguage(code){
+  if(switchingLanguage)return;
+  switchingLanguage=true;
+  const buttons=$('language-switch')?.querySelectorAll('[data-language]')??[];
+  const error=$('language-error');
+  for(const button of buttons)button.disabled=true;
+  try{
+    const ok=await selectLanguage(code);
+    if(error){error.hidden=ok;error.textContent=ok?'':tr('header.language_error');}
+    if(ok){renderChrome();render();}
+  }finally{
+    switchingLanguage=false;
+    for(const button of buttons)button.disabled=false;
+  }
+}
+$('reset').addEventListener('click',()=>{if(confirm(tr('footer.restart_confirm')))reset();});document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.language)await changeLanguage(d.language);else if(d.start)start(d.start);else if(d.clear){const next=clear(s,d.clear);if(next!==s){const bounds=b.getBoundingClientRect();const x=e.detail?e.clientX:bounds.left+bounds.width/2;const y=e.detail?e.clientY:bounds.top+bounds.height/2;update(next);snowFeedback($('screen').querySelector('.scene'),x,y);}}else if('steal'in d)finish();else if(d.buy)purchase(d.buy);else if(d.go)go(d.go);else if('replay'in d)reset();});await initializeLanguage();renderChrome();persist();render();

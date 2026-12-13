@@ -28,7 +28,16 @@ export function kallioCertificate(){
         <svg class="certificate-signature" viewBox="0 0 180 42" aria-hidden="true" focusable="false"><path d="M8 31Q25 4 35 13T25 31Q49 8 55 23T73 20Q89 4 83 29Q111 10 119 23T168 14M15 37L162 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>${escapeHtml(c.signatory)}</span>
       </div>
-      <img class="certificate-stamp" src="${assetRoot}approval_stamp.png" alt="${h('narrative.kallio.stamp_alt')}">
+      <svg class="certificate-stamp" viewBox="0 0 220 220" role="img" aria-label="${h('narrative.kallio.stamp_alt')}">
+      <g transform="rotate(-10 110 110)" stroke="#b5473c" fill="none">
+        <circle cx="110" cy="110" r="97" stroke-width="8"/><circle cx="110" cy="110" r="85" stroke-width="3"/>
+        <g fill="#b5473c" stroke="none" font-family="system-ui,sans-serif" font-weight="800" text-anchor="middle">
+          <text x="110" y="69" font-size="23">${h('narrative.kallio.stamp_city')}</text>
+          <text x="110" y="164" font-size="18">${h('narrative.kallio.stamp_approval')}</text>
+        </g>
+        <path d="M77 106L100 130L148 83" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
     </div>
     <p class="certificate-disclaimer">${escapeHtml(c.disclaimer)}</p>
   </section>`;
