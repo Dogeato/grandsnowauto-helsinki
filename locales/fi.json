@@ -8,10 +8,10 @@
     "notice_tab": "Tietosuojaseloste",
     "choices": "Tietosuojavalintasi",
     "close": "Sulje tietosuoja-asetukset",
-    "intro": "Peli tallentaa edistymisesi, henkilökohtaiset ennätyksesi ja kielivalintasi selaimeesi. Voit halutessasi sallia pelianalytiikan, jonka avulla seuraamme pelin suosiota ja kehitämme pelikokemusta.",
+    "intro": "Peli tallentaa edistymisesi, henkilökohtaiset ennätyksesi ja kieli- ja yksikkövalintasi selaimeesi. Voit halutessasi sallia pelianalytiikan, jonka avulla seuraamme pelin suosiota ja kehitämme pelikokemusta.",
     "no_ads": "Pelissä ei käytetä mainosseurantaa. Voit pelata koko pelin myös ilman analytiikkaa.",
     "essential": "Välttämättömät",
-    "essential_short": "Pelitallennukset, ennätykset, kieli- ja tietosuoja-asetukset",
+    "essential_short": "Pelitallennukset, ennätykset, kieli-, yksikkö- ja tietosuoja-asetukset",
     "analytics": "Tilastolliset",
     "analytics_short": "Valinnainen GoatCounter-pelianalytiikka",
     "choice_note": "Analytiikka on pois käytöstä, kunnes annat suostumuksesi. Voit muuttaa valintaasi milloin tahansa alatunnisteen tietosuoja-asetuksista. Myös selaimen Do Not Track- ja Global Privacy Control -asetukset estävät analytiikan. Rekisterinpitäjä on Dogeato Oy, jonka yhteystiedot löydät tietosuojaselosteesta.",
@@ -19,9 +19,9 @@
     "accept_all": "Hyväksy kaikki",
     "save": "Tallenna valinnat",
     "save_failed": "Valintasi on voimassa tässä välilehdessä, mutta selain ei voinut tallentaa sitä. Voit tarvittaessa poistaa aiemmat valinnat tyhjentämällä sivuston tiedot.",
-    "storage_details": "Peli käyttää selaimen paikallista tallennustilaa, ei seurantaevästeitä, pelin edistymisen, parhaan ajan ja rahatuloksen sekä kieli- ja tietosuoja-asetusten säilyttämiseen. Tietosuoja-asetus sisältää selosteen version ja valinnan ajankohdan. Tiedot säilyvät selaimessa, kunnes tyhjennät sivuston tiedot. Myös aiempia pelitallennuksia voi jäädä selaimeen. Tallennusta käytetään pyytämiesi pelitoimintojen toteuttamiseen, ei kävijäseurantaan.",
+    "storage_details": "Peli käyttää selaimen paikallista tallennustilaa, ei seurantaevästeitä, pelin edistymisen, parhaan ajan ja rahatuloksen sekä kieli-, yksikkö- ja tietosuoja-asetusten säilyttämiseen. Tietosuoja-asetus sisältää selosteen version ja valinnan ajankohdan. Tiedot säilyvät selaimessa, kunnes tyhjennät sivuston tiedot. Myös aiempia pelitallennuksia voi jäädä selaimeen. Tallennusta käytetään pyytämiesi pelitoimintojen toteuttamiseen, ei kävijäseurantaan.",
     "analytics_details": "Vain suostumuksellasi GoatCounter vastaanottaa tiedon sivustokäynneistä, pelin ensimmäisistä lumenpoistotoimista ja loppuun pelatuista peleistä. Peli ei lähetä yksittäisiä tuloksia, pelitallennuksia tai pysyviä pelaajatunnisteita. GoatCounter ei edellytä seurantaevästeitä eikä tallenna kävijöiden seurantatietoja selaimeen.",
-    "notice_local": "GrandSnowAuto Helsinki on maksuton selainpeli, joka ei edellytä rekisteröitymistä tai käyttäjätiliä. Pelin edistyminen, henkilökohtaiset ennätykset ja kielivalinta säilyvät selaimessasi. Sivuston tietojen tyhjentäminen poistaa asetukset ja tallennukset.",
+    "notice_local": "GrandSnowAuto Helsinki on maksuton selainpeli, joka ei edellytä rekisteröitymistä tai käyttäjätiliä. Pelin edistyminen, henkilökohtaiset ennätykset sekä kieli- ja yksikkövalinnat säilyvät selaimessasi. Sivuston tietojen tyhjentäminen poistaa asetukset ja tallennukset.",
     "notice_analytics": "Valinnaisen GoatCounter-analytiikan tarkoituksena on selvittää pelin suosiota ja kehittää pelikokemusta. Analytiikka perustuu suostumukseesi. Peli laskee sivustokäyntejä sekä aloitettuja ja loppuun pelattuja pelejä, mutta ei lähetä yksittäisiä tuloksia, pelitallennuksia tai pysyviä pelaajatunnisteita. Tilastot eivät ole julkisia.",
     "notice_metadata": "Analytiikka voi suostumuksellasi sisältää tietoja sivustolle johtaneesta verkkosivusta, selaimesta, käyttöjärjestelmästä, näytön leveydestä ja maasta. GoatCounter voi säilyttää IP-osoitetta ja selaimen User-Agent-tietoa tilapäisesti muistissa enintään kahdeksan tuntia käyntien tunnistamiseksi. Yksittäisten sivustokäyntien, aluetietojen ja selaimen kielitietojen tallennus on poistettu käytöstä analytiikka-asetuksissamme. GoatCounter kertoo analytiikan tallennuksesta ja EU:ssa sijaitsevista palvelimista tietosuojakäytännössään.",
     "notice_retention": "Koostetuille analytiikkatilastoille ei ole tällä hetkellä määritetty automaattista poistoaikaa. Paikalliset peli- ja suostumusasetukset säilyvät, kunnes ne poistetaan tai niitä muutetaan. GoatCounterin mukaan poistetut tiedot voivat säilyä varmuuskopioissa enintään 30 päivää.",
@@ -40,7 +40,10 @@
     "logo_alt": "GrandSnowAuto Helsinki — 37 cm of Trouble",
     "tagline": "Järjestäytynyt rikollisuus · Järjestäytymätön lumenpoisto.",
     "language": "Kieli",
-    "language_error": "Valitun kielen lataaminen epäonnistui."
+    "language_error": "Valitun kielen lataaminen epäonnistui.",
+    "units": "Mittayksiköt",
+    "metric": "Metrijärjestelmä (cm, km, °C)",
+    "imperial": "Brittiläiset yksiköt (in, mi, °F)"
   },
   "footer": {
     "disclaimer": "Epävirallinen talvisatiiri · Alkuperäinen tekoälygrafiikka.",
@@ -83,7 +86,9 @@
     "map_alt": "Tyylitelty kartta talvisen Helsingin keskustasta",
     "marker_label": "{neighbourhood}: {status}",
     "attribution": "Kartan lähde:",
-    "attribution_link": "© OpenStreetMapin tekijät"
+    "attribution_link": "© OpenStreetMapin tekijät",
+    "snowfall": "Yön lumisade: 37 cm.",
+    "snowfall_imperial": "Yön lumisade: noin 15 in."
   },
   "theft": {
     "title": "{neighbourhood}: {car}",
@@ -141,7 +146,8 @@
     "eira": {
       "car": "Ylellinen sähköauto",
       "comment": "Melkein valmis Suomen talveen.",
-      "event": "Arvioitua toimintamatkaa jäljellä: 3 km."
+      "event": "Arvioitua toimintamatkaa jäljellä: 3 km.",
+      "event_imperial": "Arvioitua toimintamatkaa jäljellä: 2 mi."
     }
   },
   "equipment": {
@@ -198,7 +204,12 @@
       "battery_line_1": "AKUN VARAUS",
       "battery_line_2": "KRIITTISEN",
       "battery_line_3": "ALHAINEN",
-      "mobile_summary": "Toimintamatkaa 3 km · Akun varaus kriittisen alhainen · −18 °C"
+      "mobile_summary": "Toimintamatkaa 3 km · Akun varaus kriittisen alhainen · −18 °C",
+      "speed_imperial": "P · 0 mph",
+      "temperature_imperial": "0 °F",
+      "range_imperial": "2 mi",
+      "dashboard_aria_imperial": "Pysäköity, nopeus nolla mailia tunnissa, noin nolla fahrenheitastetta. Akun varaus kriittisen alhainen: toimintamatkaa jäljellä 2 mi.",
+      "mobile_summary_imperial": "Toimintamatkaa 2 mi · Akun varaus kriittisen alhainen · 0 °F"
     },
     "punavuori": {
       "comments": {

@@ -87,9 +87,11 @@ function browser(context,saved,best=82,bestCash=3350){
   }]));
   const buttons=['fi','en'].map(language=>({dataset:{language},setAttribute(key,value){this[key]=value;}}));
   elements['language-switch']={querySelectorAll:()=>buttons,setAttribute(key,value){this[key]=value;}};
+  const unitButtons=['metric','imperial'].map(units=>({dataset:{units},setAttribute(key,value){this[key]=value;}}));
+  elements['unit-switch']={querySelectorAll:()=>unitButtons,setAttribute(key,value){this[key]=value;}};
   elements['language-error']={hidden:true,textContent:''};
   const chrome=[
-    {dataset:{i18n:'header.eyebrow',version:'1.0.0'}},
+    {dataset:{i18n:'header.eyebrow',version:'1.1.0'}},
     {dataset:{i18n:'header.tagline'}},
     {dataset:{i18n:'footer.disclaimer'}},
     Object.assign(elements.reset,{dataset:{i18n:'footer.restart'}})
@@ -106,7 +108,9 @@ function browser(context,saved,best=82,bestCash=3350){
     ['gsa-helsinki-best-cash-v2',JSON.stringify(bestCash)]
   ]);
   let confirmation;
-  for(const [key,value] of Object.entries({document:doc,localStorage:{
+  for(const [key,value] of Object.entries({
+    navigator:{language:'en',languages:['en']},
+    document:doc,localStorage:{
     getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,String(value))
   },confirm:message=>{confirmation=message;return false;}})){
     const previous=Object.getOwnPropertyDescriptor(globalThis,key);
@@ -149,7 +153,7 @@ test('localized game renders an existing run, keeps records and completes a thef
   const {elements:e}=b;
   assert.deepEqual(b.saved(),saved);
   assert.equal(b.doc.documentElement.lang,'en');
-  assert.equal(b.chrome[0].textContent,'37 CM OF TROUBLE · v1.0.0');
+  assert.equal(b.chrome[0].textContent,'37 CM OF TROUBLE · v1.1.0');
   assert.equal(b.chrome[1].textContent,'Organised crime. Disorganised snow removal.');
   assert.equal(b.logo.alt,'GrandSnowAuto Helsinki — 37 cm of Trouble');
   assert.equal(e.reset.textContent,'Restart run');
@@ -292,4 +296,23 @@ test('saved Finnish preference is restored at startup',async context=>{
   assert.equal(b.doc.documentElement.lang,'fi');
   assert.match(b.elements.screen.innerHTML,/Valitse seuraava kohteesi/);
   assert.equal(b.buttons[0]['aria-pressed'],'true');
+});
+
+
+test('unit switching on the map keeps the saved run and records intact',async context=>{
+  const b=browser(context,initial());
+  context.after(()=>setLanguage('en'));
+  await import('./game.js?measurement-preference');
+  const saved=b.saved(),best=b.best(),bestCash=b.bestCash();
+  await b.click({units:'imperial'});
+  assert.match(b.elements.screen.innerHTML,/15 in/);
+  assert.equal(localStorage.getItem('gsa-helsinki-units'),'imperial');
+  assert.equal(b.elements['unit-switch'].querySelectorAll()[1]['aria-pressed'],'true');
+  await b.click({language:'fi'});
+  assert.match(b.elements.screen.innerHTML,/15 in/);
+  await b.click({units:'metric'});
+  assert.match(b.elements.screen.innerHTML,/37 cm/);
+  assert.deepEqual(b.saved(),saved);
+  assert.equal(b.best(),best);
+  assert.equal(b.bestCash(),bestCash);
 });

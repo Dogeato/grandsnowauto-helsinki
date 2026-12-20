@@ -114,3 +114,32 @@ export async function selectLanguage(code){
   }catch{}
   return true;
 }
+
+// Presentation preference; independent of language, scores and game state.
+export const UNITS_KEY='gsa-helsinki-units';
+const supportedUnits=['metric','imperial'];
+let units='metric';
+export const getUnits=()=>units;
+export function preferredUnits({stored=null,languages=[]}={}){
+  if(supportedUnits.includes(stored)) return stored;
+  const first=languages.find(code=>typeof code==='string' && code.trim());
+  try{
+    return ['US','GB'].includes(new Intl.Locale(first).region)?'imperial':'metric';
+  }catch{return 'metric';}
+}
+export function initializeUnits(){
+  let stored=null;
+  try{stored=globalThis.localStorage?.getItem(UNITS_KEY);}catch{}
+  const languages=globalThis.navigator?.languages;
+  units=preferredUnits({stored,languages:languages?.length?languages:[globalThis.navigator?.language]});
+  return units;
+}
+export function selectUnits(code){
+  if(!supportedUnits.includes(code)) return false;
+  units=code;
+  try{globalThis.localStorage?.setItem(UNITS_KEY,code);}catch{}
+  return true;
+}
+// Unit-sensitive catalogue entries are paired with a metric default.
+export const measurementText=(key,values)=>t(key+(units==='imperial'?'_imperial':''),values);
+export const measurementHtml=(key,values)=>escapeHtml(measurementText(key,values));

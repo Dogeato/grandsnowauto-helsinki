@@ -8,10 +8,10 @@
     "notice_tab": "Privacy notice",
     "choices": "Your privacy choices",
     "close": "Close privacy settings",
-    "intro": "The game stores your progress, personal records and language preferences in your browser. You can also allow optional analytics to help us understand the game’s popularity and improve the player experience.",
+    "intro": "The game stores your progress, personal records and language and unit preferences in your browser. You can also allow optional analytics to help us understand the game’s popularity and improve the player experience.",
     "no_ads": "No advertising trackers are used. You can enjoy the full game without analytics.",
     "essential": "Strictly necessary",
-    "essential_short": "Game saves, personal records, language and privacy preferences",
+    "essential_short": "Game saves, personal records, language, unit and privacy preferences",
     "analytics": "Analytics",
     "analytics_short": "Optional GoatCounter gameplay statistics",
     "choice_note": "Analytics are off until you agree. You can change your choice at any time using Privacy settings in the footer. Browser Do Not Track and Global Privacy Control signals also prevent analytics. The data controller is Dogeato Oy, whose contact details are available in the privacy notice.",
@@ -19,9 +19,9 @@
     "accept_all": "Accept all",
     "save": "Save preferences",
     "save_failed": "Your choice applies in this tab, but your browser could not save it. Clear this website’s data to remove older saved preferences if necessary.",
-    "storage_details": "The game uses local storage, not tracking cookies, for game progress, best time, best cash, language and privacy settings. The privacy setting includes a policy version and the time of your choice. These values stay in your browser until you clear the site’s data. Older game records may also remain there. This storage supports the game’s requested features and is not used to track visitors.",
+    "storage_details": "The game uses local storage, not tracking cookies, for game progress, best time, best cash, language, unit and privacy settings. The privacy setting includes a policy version and the time of your choice. These values stay in your browser until you clear the site’s data. Older game records may also remain there. This storage supports the game’s requested features and is not used to track visitors.",
     "analytics_details": "Only with your consent, GoatCounter receives visit, first productive snow-removal and game-completion events. No individual scores, game saves or persistent player identifiers are sent by the game. GoatCounter does not require tracking cookies or store visitor tracking information in your browser.",
-    "notice_local": "GrandSnowAuto Helsinki is a free browser game with no player account or registration. Progress, personal records and language preferences stay in your browser. Clearing site data removes these settings and saved records.",
+    "notice_local": "GrandSnowAuto Helsinki is a free browser game with no player account or registration. Progress, personal records and language and unit preferences stay in your browser. Clearing site data removes these settings and saved records.",
     "notice_analytics": "The purpose of optional GoatCounter analytics is to understand the game’s popularity and improve the player experience. Analytics are based on your consent. The game counts visits and new starts and completions, but does not send individual scores, saved games, or persistent player identifiers. The statistics dashboard is private.",
     "notice_metadata": "With consent, analytics may include the referring site, browser and operating system, screen width and country. GoatCounter may hold the IP address and User-Agent temporarily in memory for up to eight hours for session recognition. Storage of individual pageview records, regions and browser language is disabled in our analytics settings. GoatCounter describes its analytics storage and EU hosting in its privacy policy.",
     "notice_retention": "Aggregate analytics currently have no scheduled deletion. Local game and consent settings persist until cleared or changed. GoatCounter states that deleted data may remain in backups for up to 30 days.",
@@ -40,7 +40,10 @@
     "logo_alt": "GrandSnowAuto Helsinki — 37 cm of Trouble",
     "tagline": "Organised crime. Disorganised snow removal.",
     "language": "Language",
-    "language_error": "Could not load the selected language."
+    "language_error": "Could not load the selected language.",
+    "units": "Measurement units",
+    "metric": "Metric (cm, km, °C)",
+    "imperial": "Imperial (in, mi, °F)"
   },
   "footer": {
     "disclaimer": "Unofficial winter satire · Original AI-generated graphics",
@@ -83,7 +86,9 @@
     "map_alt": "Stylised winter map of central Helsinki",
     "marker_label": "{neighbourhood}: {status}",
     "attribution": "Geographical reference:",
-    "attribution_link": "© OpenStreetMap contributors"
+    "attribution_link": "© OpenStreetMap contributors",
+    "snowfall": "Overnight snowfall: 37 cm.",
+    "snowfall_imperial": "Overnight snowfall: about 15 in."
   },
   "theft": {
     "title": "{neighbourhood}: {car}",
@@ -141,7 +146,8 @@
     "eira": {
       "car": "Luxury electric saloon",
       "comment": "Almost ready for the Finnish winter.",
-      "event": "Estimated remaining range: 3 km."
+      "event": "Estimated remaining range: 3 km.",
+      "event_imperial": "Estimated remaining range: 2 mi."
     }
   },
   "equipment": {
@@ -198,7 +204,12 @@
       "battery_line_1": "BATTERY",
       "battery_line_2": "CRITICALLY",
       "battery_line_3": "LOW",
-      "mobile_summary": "3 km remaining range · Battery critically low · −18°C"
+      "mobile_summary": "3 km remaining range · Battery critically low · −18°C",
+      "speed_imperial": "P · 0 mph",
+      "temperature_imperial": "0°F",
+      "range_imperial": "2 mi",
+      "dashboard_aria_imperial": "Parked, zero miles per hour, about zero degrees Fahrenheit. Battery critically low: 2 mi remaining range.",
+      "mobile_summary_imperial": "2 mi remaining range · Battery critically low · 0°F"
     },
     "punavuori": {
       "comments": {

@@ -1,4 +1,4 @@
-import {t,h,escapeHtml} from './localization.js';
+import {t,h,escapeHtml,measurementHtml} from './localization.js';
 import {punavuoriLivestream} from './livestream.js';
 
 // Narrative presentation only: rewards and progression remain in the engine.
@@ -64,24 +64,24 @@ export function eiraRangeAnxiety(){
     <h3 id="eira-encounter-title">${h('narrative.eira.title')}</h3>
     <div class="eira-dashboard">
       <img src="assets/narrative/eira/eira_range_anxiety.webp" alt="${h('narrative.eira.image_alt')}">
-      <svg class="eira-instruments" viewBox="0 0 730 180" role="img" aria-label="${h('narrative.eira.dashboard_aria')}">
+      <svg class="eira-instruments" viewBox="0 0 730 180" role="img" aria-label="${measurementHtml('narrative.eira.dashboard_aria')}">
         <g fill="#d6e8ef" font-size="25" font-weight="600">
-          <text x="20" y="32">${h('narrative.eira.speed')}</text>
-          <text x="710" y="32" text-anchor="end">${h('narrative.eira.temperature')}</text>
+          <text x="20" y="32">${measurementHtml('narrative.eira.speed')}</text>
+          <text x="710" y="32" text-anchor="end">${measurementHtml('narrative.eira.temperature')}</text>
         </g>
         <g class="eira-low-battery" stroke="#ff7773" stroke-width="5" fill="none">
           <rect x="22" y="65" width="125" height="58" rx="8"/>
           <path d="M148 81h10v26h-10" fill="#ff7773"/>
           <rect x="30" y="73" width="10" height="42" rx="2" fill="#ff7773" stroke="none"/>
         </g>
-        <text x="365" y="115" text-anchor="middle" fill="#ff7773" font-size="92" font-weight="800">${h('narrative.eira.range')}</text>
+        <text x="365" y="115" text-anchor="middle" fill="#ff7773" font-size="92" font-weight="800">${measurementHtml('narrative.eira.range')}</text>
         <text x="365" y="153" text-anchor="middle" fill="#d6e8ef" font-size="28">${h('narrative.eira.range_label')}</text>
         <g fill="#ff7773" font-size="23" font-weight="700" text-anchor="middle">
           <text x="630" y="81">${h('narrative.eira.battery_line_1')}</text><text x="630" y="110">${h('narrative.eira.battery_line_2')}</text><text x="630" y="139">${h('narrative.eira.battery_line_3')}</text>
         </g>
       </svg>
     </div>
-    <p class="eira-mobile-range">${h('narrative.eira.mobile_summary')}</p>
+    <p class="eira-mobile-range">${measurementHtml('narrative.eira.mobile_summary')}</p>
   </section>`;
 }
 

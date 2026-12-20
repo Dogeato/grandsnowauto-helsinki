@@ -1,4 +1,4 @@
-import {t as tr,h,escapeHtml,formatMoney as money,formatNumber as number,getLanguage,initializeLanguage,selectLanguage} from './localization.js';
+import {t as tr,h,escapeHtml,formatMoney as money,formatNumber as number,getLanguage,initializeLanguage,selectLanguage,initializeUnits,selectUnits,getUnits,measurementHtml} from './localization.js';
 import {strategicMap} from './strategic_map.js';
 import {illustratedScene,snowFeedback} from './illustrated_scene.js';
 import {targets} from './game_data.js';
@@ -23,7 +23,7 @@ function finish(){const t=targets.find(t=>t.id===s.active);const next=steal(s);i
 function purchase(id){const next=buy(s,id);if(next!==s){if(next.finished)view='win';update(next);}}
 function meter(label,value,total){return `<div>${label}: <b>${escapeHtml(number(value))}/${escapeHtml(number(total))}</b></div><div class="meter"><div style="width:${100*value/total}%"></div></div>`;}
 function map(){
-  return `<h2>${h('map.title')}</h2><p class="hint">${h('map.instructions')}</p>${strategicMap(s)}<div class="targetlist">${targets.map(t=>{
+  return `<h2>${h('map.title')}</h2><p class="hint">${measurementHtml('map.snowfall')} ${h('map.instructions')}</p>${strategicMap(s)}<div class="targetlist">${targets.map(t=>{
     const r=remaining(s,t), done=s.completed.includes(t.id), started=hasProgress(s,t.id);
     const minutes=number(Math.ceil(r.roof/power(s,'roof'))+Math.ceil(r.bank/power(s,'bank')));
     const status=done?tr('common.completed'):tr(started?'map.estimated_remaining':'map.estimated_time',{minutes});
@@ -50,6 +50,14 @@ function renderChrome(){
     selector.setAttribute('aria-label',tr('header.language'));
     for(const button of selector.querySelectorAll('[data-language]')){
       button.setAttribute('aria-pressed',String(button.dataset.language===getLanguage()));
+    }
+  }
+  const unitSelector=$('unit-switch');
+  if(unitSelector){
+    unitSelector.setAttribute('aria-label',tr('header.units'));
+    for(const button of unitSelector.querySelectorAll('[data-units]')){
+      button.setAttribute('aria-label',tr(`header.${button.dataset.units}`));
+      button.setAttribute('aria-pressed',String(button.dataset.units===getUnits()));
     }
   }
   for(const element of document.querySelectorAll('[data-i18n]')){
@@ -93,4 +101,4 @@ async function changeLanguage(code){
     for(const button of buttons)button.disabled=false;
   }
 }
-$('reset').addEventListener('click',()=>{if(confirm(tr('footer.restart_confirm')))reset();});document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.language)await changeLanguage(d.language);else if(d.start)start(d.start);else if(d.clear){const next=clear(s,d.clear);if(next!==s){const bounds=b.getBoundingClientRect();const x=e.detail?e.clientX:bounds.left+bounds.width/2;const y=e.detail?e.clientY:bounds.top+bounds.height/2;update(next);snowFeedback($('screen').querySelector('.scene'),x,y);}}else if('steal'in d)finish();else if(d.buy)purchase(d.buy);else if(d.go)go(d.go);else if('replay'in d)reset();});await initializeLanguage();renderChrome();persist();render();
+$('reset').addEventListener('click',()=>{if(confirm(tr('footer.restart_confirm')))reset();});document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.language)await changeLanguage(d.language);else if(d.units){if(selectUnits(d.units)){renderChrome();if(view==='map'||(view==='outcome'&&last?.id==='eira'))render();}}else if(d.start)start(d.start);else if(d.clear){const next=clear(s,d.clear);if(next!==s){const bounds=b.getBoundingClientRect();const x=e.detail?e.clientX:bounds.left+bounds.width/2;const y=e.detail?e.clientY:bounds.top+bounds.height/2;update(next);snowFeedback($('screen').querySelector('.scene'),x,y);}}else if('steal'in d)finish();else if(d.buy)purchase(d.buy);else if(d.go)go(d.go);else if('replay'in d)reset();});await initializeLanguage();initializeUnits();renderChrome();persist();render();

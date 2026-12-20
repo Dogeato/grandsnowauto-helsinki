@@ -1,4 +1,4 @@
-# GrandSnowAuto Helsinki — 1.0.0
+# GrandSnowAuto Helsinki — 1.1.0
 
 An unofficial cartoon winter satire. A free bilingual browser game. No dedicated game backend or build process. The game’s original cartoon illustrations were created specifically for GrandSnowAuto Helsinki using generative AI.
 
@@ -13,7 +13,7 @@ Select any neighbourhood, click the car until clear, then click the snowbank. St
 ## Localization
 Player-facing text lives in `locales/en.json` and `locales/fi.json`. Edit the JSON and reload the page; no compilation is needed. Keep localization keys and named placeholders (such as `{minutes}` and `{amount}`) unchanged. Values are plain text, not HTML. The logo, neighbourhood names and fictional livestream handles are unchanged. The approval stamp is a localized inline SVG. The Eira dashboard warning is split across three localized SVG lines to preserve its layout.
 
-`localization.js` loads the catalogue relative to its own module URL, interpolates named values, escapes text for HTML/SVG and formats currency and numbers. English is the fallback language. Initial selection uses a valid `?lang=fi` or `?lang=en` URL parameter, then the saved language preference, then the browser’s primary language (Finnish or English otherwise). Use FI/EN in the header to change language without restarting. The selection is stored separately from game progress. A language change restarts the short fictional livestream animation if it is visible. Game IDs, rewards, snow quantities, purchases and saves are language-independent.
+`localization.js` loads the catalogue relative to its own module URL, interpolates named values, escapes text for HTML/SVG and formats currency and numbers. English is the fallback language. Initial selection uses a valid `?lang=fi` or `?lang=en` URL parameter, then the saved language preference, then the browser’s primary language (Finnish or English otherwise). Use FI/EN in the header to change language without restarting. The selection is stored separately from game progress. Measurement units are independently selected using the primary browser locale (US and GB default to imperial; other or unspecified regions default to metric). The cm/in header control overrides the default and saves the choice locally under `gsa-helsinki-units`. The official subtitle, artwork, currency, game rules and records remain unchanged. The map snowfall and Eira dashboard use the selected units. A language change restarts the short fictional livestream animation if it is visible. Game IDs, rewards, snow quantities, purchases and saves are language-independent.
 
 ## Achievement card
 The victory screen generates a localized 1080 × 1080 Canvas achievement preview using the original logo and snowplough artwork. It displays the current completed run, not personal bests. `achievement_card.js` provides PNG Blob export and localized sharing text with the public language-specific URL. No card artwork is loaded by the generator during ordinary gameplay.
@@ -35,11 +35,23 @@ Mäkipellontie 12 A
 00320 Helsinki, Finland  
 Privacy contact: [asiakaspalvelu@dogeato.fi](mailto:asiakaspalvelu@dogeato.fi)
 
-GrandSnowAuto Helsinki uses optional GoatCounter analytics only with explicit opt-in consent. A bilingual privacy dialog appears after initial language selection when no valid decision is saved. Necessary only and Accept all have equal prominence; analytics are off by default. Storage of saves, records, language and privacy preferences remains local and does not depend on analytics consent. The footer Privacy settings button allows changing or withdrawing consent at any time. The consent decision, policy version and local timestamp are stored separately under `gsa-helsinki-privacy-v1`. Increase the policy version if the purposes or scope change materially.
+GrandSnowAuto Helsinki uses optional GoatCounter analytics only with explicit opt-in consent. A bilingual privacy dialog appears after initial language selection when no valid decision is saved. Necessary only and Accept all have equal prominence; analytics are off by default. Storage of saves, records, language, measurement and privacy preferences remains local and does not depend on analytics consent. The footer Privacy settings button allows changing or withdrawing consent at any time. The consent decision, policy version and local timestamp are stored separately under `gsa-helsinki-privacy-v1`. Increase the policy version if the purposes or scope change materially.
 
 The game does not load GoatCounter or send analytics requests before permission. Once allowed on the public deployment, it counts website visits, newly started playthroughs and successfully completed playthroughs. No retrospective events are transmitted; a run begun before consent may still generate a completion after consent. Refreshing or resuming a saved game does not generate extra gameplay events. Withdrawal clears pending events and stops subsequent analytics, but cannot recall requests already dispatched. Re-enabling analytics does not resend a visit already attempted in the same document. Consent changes in other tabs are respected. Local development and browser Do Not Track and Global Privacy Control signals exclude analytics regardless of consent. Failures never prevent gameplay.
 
 Individual scores, cash balances, saved-game contents and persistent player identifiers are not sent by the game. GoatCounter processes technical visitor information and stores aggregate statistics without visitor tracking cookies. The dashboard is private. Individual pageview storage, region and browser language collection are disabled. The current aggregate retention setting has no automatic deletion. See [GoatCounter’s privacy policy](https://www.goatcounter.com/help/privacy) and [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement); GitHub Pages logs visitor IP addresses for security even without analytics consent. No public playthrough counter or online leaderboard is provided. The counts reflect consenting, successfully tracked gameplay, not all players.
+
+## Development prerequisites
+- Node.js 22 or newer — automated regression tests.
+- Python 3 — local HTTP server and development utilities.
+
+No npm dependencies need to be installed.
+
+Developers using Conda can install Node.js with:
+    conda install -c conda-forge nodejs
+
+Run the automated test suite from the repository root:
+    node --test
 
 ## Tests
 With Node.js 18+: `npm test` (no install required). Tests cover game rules, completion without upgrades, exhaustive route optimization, strategic neighbourhood progression, saved progress and record versioning, map and equipment rendering, illustrated scenes, narrative encounters, simulated livestream timing, localization, achievement card generation, sharing and browser fallbacks, gameplay analytics, privacy consent and cache revision consistency.
